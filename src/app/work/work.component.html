@@ -29,7 +29,7 @@
               <span class="mock-dot red"></span>
               <span class="mock-dot yellow"></span>
               <span class="mock-dot green"></span>
-              <span class="mock-title">market.projmain.duckdns.org // angular-core</span>
+              <span class="mock-title">mportfolio.sayanpk.in // angular-core</span>
               <div class="mportfolio-view-switch">
                 <button
                   class="view-pill"
@@ -66,7 +66,7 @@
               <!-- Floating Live Telemetry Badge -->
               <div class="viewport-telemetry-badge">
                 <span class="pulse-mini"></span>
-                <span>Real-Time Market Ingestion Active</span>
+                <span>Product screenshot</span>
               </div>
             </div>
 
@@ -121,8 +121,8 @@
           </div>
 
           <div class="case-actions">
-            <a href="https://market.projmain.duckdns.org" target="_blank" rel="noopener noreferrer" class="case-primary-link">
-              <span>Launch live application</span>
+            <a href="https://mportfolio.sayanpk.in/" target="_blank" rel="noopener noreferrer" class="case-primary-link">
+              <span>Visit MPortfolio</span>
               <i class="fas fa-arrow-up-right-from-square"></i>
             </a>
           </div>
@@ -195,28 +195,28 @@
             <span class="case-cat">SYSTEMS ENGINEERING · WINDOWS OS · MEDIA ARCHITECTURE</span>
           </div>
 
-          <h3 class="case-heading">NowLayer — Windows Media &amp; Video PiP Overlay</h3>
+          <h3 class="case-heading">NowLayer — Windows Media &amp; Performance Overlay</h3>
 
           <p class="case-summary">
             A standalone, lightweight Windows media overlay engine that keeps music controls and video Picture-in-Picture
-            visible above borderless-windowed games—featuring game-safe click-through input passthrough.
+            visible above borderless-windowed games. It also offers performance monitoring, a clock, countdowns, and alarms.
           </p>
 
           <ul class="case-highlights">
             <li><i class="fas fa-check-circle"></i> Game-safe click-through mode: locks overlay so all mouse clicks pass directly into games</li>
             <li><i class="fas fa-check-circle"></i> Synchronized with Windows Media Session API for live track metadata, art, and timeline</li>
             <li><i class="fas fa-check-circle"></i> Native Video Picture-in-Picture mirroring 16:9 views without browser extension bloat</li>
-            <li><i class="fas fa-check-circle"></i> Zero background game interference or hook anti-cheat flagging</li>
+            <li><i class="fas fa-check-circle"></i> Customizable performance overlay with FPS, frame time, and system usage where supported</li>
           </ul>
 
           <div class="case-metrics-row">
             <div class="c-metric">
-              <span class="c-metric-val">0ms</span>
-              <span class="c-metric-lbl">Game input delay</span>
+              <span class="c-metric-val">FPS</span>
+              <span class="c-metric-lbl">Foreground game performance</span>
             </div>
             <div class="c-metric">
-              <span class="c-metric-val">100%</span>
-              <span class="c-metric-lbl">Click-through safety</span>
+              <span class="c-metric-val">Lock</span>
+              <span class="c-metric-lbl">Click-through mode</span>
             </div>
           </div>
 
@@ -230,11 +230,11 @@
           </div>
 
           <div class="case-actions">
-            <a href="https://github.com/sayanpramanik2012/NowLayer" target="_blank" rel="noopener noreferrer" class="case-primary-link">
+            <a href="https://github.com/sayanpramanik2012/NowLayer" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
               <span>View repository on GitHub</span>
               <i class="fab fa-github"></i>
             </a>
-            <a href="https://sayanpramanik2012.github.io/NowLayer/" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
+            <a href="https://sayanpramanik2012.github.io/NowLayer/" target="_blank" rel="noopener noreferrer" class="case-primary-link">
               <span>Official Site</span>
               <i class="fas fa-arrow-up-right-from-square"></i>
             </a>
@@ -455,9 +455,9 @@
               <span>View product page</span>
               <i class="fas fa-arrow-up-right-from-square"></i>
             </a>
-            <a href="https://github.com/sayanpramanik2012/Microsoft-Meeting-Transcript-Downloader" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
-              <span>View source on GitHub</span>
-              <i class="fab fa-github"></i>
+            <a href="https://chromewebstore.google.com/detail/transcript-capture-for-te/jpjedogfaicjaabihkcpnghemkcbnlmm" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
+              <span>Get on Chrome Web Store</span>
+              <i class="fab fa-chrome"></i>
             </a>
           </div>
         </div>
@@ -601,6 +601,9 @@
       <p class="experiences-subtitle">
         3+ years of professional engineering across enterprise operations, full-stack product systems, and reactive UI architectures.
       </p>
+      <a href="https://in.linkedin.com/in/sayan-pramanik001" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
+        <i class="fab fa-linkedin"></i> View experience on LinkedIn
+      </a>
     </div>
 
     <div class="timeline-tree" (mousemove)="onGridMouseMove($event)">
@@ -611,9 +614,9 @@
         [style.animationDelay]="(i * 0.15) + 's'">
 
         <div class="timeline-spine">
-          <div class="timeline-spine-node" [class.current]="i === 0">
-            <i class="fas fa-briefcase" *ngIf="i !== 0"></i>
-            <span class="live-dot-pulse" *ngIf="i === 0"></span>
+          <div class="timeline-spine-node" [class.current]="experience.current">
+            <i class="fas fa-briefcase" *ngIf="!experience.current"></i>
+            <span class="live-dot-pulse" *ngIf="experience.current"></span>
           </div>
           <div class="timeline-spine-line" *ngIf="i !== experiences.length - 1"></div>
         </div>
@@ -627,7 +630,7 @@
               <div class="company-info-text">
                 <div class="company-title-row">
                   <h3 class="company-name">{{ experience.company }}</h3>
-                  <span class="current-badge" *ngIf="i === 0">ACTIVE ROLE</span>
+                  <span class="current-badge" *ngIf="experience.current">ACTIVE ROLE</span>
                 </div>
                 <h4 class="experience-role-title">{{ experience.title }}</h4>
               </div>

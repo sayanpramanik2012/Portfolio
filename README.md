@@ -12,7 +12,7 @@
 
 ## About
 
-Showcase-ready portfolio for **Sayan Pramanik** — ServiceNow Developer, Full-Stack Engineer, and Angular Specialist with 3+ years of professional experience across NielsenIQ, Innoart Technologies, and CubeSimple.
+Showcase-ready portfolio for **Sayan Pramanik** — Full Stack Developer and ServiceNow AI Transform Lead with 3+ years of professional experience across NielsenIQ, Innoart Technologies, and CubeSimple.
 
 ---
 
@@ -27,7 +27,7 @@ Showcase-ready portfolio for **Sayan Pramanik** — ServiceNow Developer, Full-S
 | **Education** | Animated vertical timeline |
 | **Achievements** | Medal cards (Google HashCode, Kickstart, Code Kaze) |
 | **Contact form** | EmailJS-powered with loading states and toast notifications |
-| **Dark / Light mode** | Persisted to `localStorage`, defaults to dark |
+| **Dark / Light mode** | Persisted to `localStorage`, defaults to light |
 | **Fully responsive** | Mobile (320 px) → Tablet → Desktop (1240 px+) |
 | **Certificate viewer** | Zoom, pan, fullscreen, download |
 
@@ -47,14 +47,12 @@ Showcase-ready portfolio for **Sayan Pramanik** — ServiceNow Developer, Full-S
 
 ## Professional Experience
 
-### ServiceNow Developer · CubeSimple _(09/2025 – Present)_
-Implemented Now Assist AI, Virtual Agent conversations, and Flow Designer automations.
-
-### Software Engineer · Innoart Technologies _(08/2023 – 06/2025)_
-Delivered two end-to-end Angular applications with RESTful API integration and Swagger documentation.
-
-### Front-End Developer · NielsenIQ (Internship) _(02/2023 – 05/2023)_
-Developed responsive Angular components with TypeScript, HTML, and SCSS.
+- **AI Transformation Lead · CubeSimple** (Oct 2026 – Present)
+- **ServiceNow Developer · CubeSimple** (Apr 2026 – Present)
+- **ServiceNow Analyst · CubeSimple** (Sep 2025 – Apr 2026)
+- **Software Engineer · Innoart Technologies** (Sep 2024 – Jun 2025)
+- **Associate Software Engineer · Innoart Technologies** (Aug 2023 – Sep 2024)
+- **Frontend Developer (Internship) · NielsenIQ (NIQ)** (Feb 2023 – May 2023)
 
 ---
 
@@ -62,7 +60,7 @@ Developed responsive Angular components with TypeScript, HTML, and SCSS.
 
 | Project | Tech | Link |
 |---|---|---|
-| **Market Data Portfolio** | Angular, RxJS, REST APIs | [Live](https://market.projmain.duckdns.org/) |
+| **Market Data Portfolio** | Angular, RxJS, REST APIs | [Live](https://mportfolio.sayanpk.in/) |
 | **Buff Discord Music Bot** | Python, Discord API, FFmpeg, Docker | [GitHub](https://github.com/sayanpramanik2012/Buff-Discord-MusicPlayer) |
 | **Microsoft Rewards Automation** | Python, Selenium | [GitHub](https://github.com/sayanpramanik2012/Microsoft-rewards-Automation) |
 | **Calendar Event Manager** | Python, Google Calendar API | [Demo](https://sayanpramanik2012.github.io/Calendar-Manager/) |
@@ -106,7 +104,7 @@ Pushes to `main` automatically trigger a GitHub Actions pipeline that builds and
 
 | | |
 |---|---|
-| **LinkedIn** | [sayan-pramanik-084358178](https://www.linkedin.com/in/sayan-pramanik-084358178/) |
+| **LinkedIn** | [Sayan Pramanik](https://in.linkedin.com/in/sayan-pramanik001) |
 | **GitHub** | [@sayanpramanik2012](https://github.com/sayanpramanik2012) |
 | **Location** | Chennai, Tamil Nadu, India |
 

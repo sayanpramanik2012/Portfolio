@@ -5,7 +5,7 @@
 
 /* ─── 1. CSS CUSTOM PROPERTIES (Design Tokens) ─── */
 :root {
-  /* Dark theme (default - sleek graphite/black like Christoph Nagel & Hariharan BP) */
+  /* Dark theme */
   --bg:        #08090b;
   --bg-2:      #101216;
   --bg-card:   rgba(255, 255, 255, 0.035);
@@ -54,8 +54,8 @@
 }
 
 body:not(.dark-theme) {
-  /* Light theme (warm off-white minimal aesthetic like Hariharan BP) */
-  --bg:        #f6f5f2;
+  /* Light theme (default) */
+  --bg:        #ffffff;
   --bg-2:      #ffffff;
   --bg-card:   #ffffff;
   --bg-card-h: #fbfbf9;
@@ -199,7 +199,7 @@ header {
 }
 
 body:not(.dark-theme) header.scrolled {
-  background: rgba(246, 245, 242, 0.88);
+  background: rgba(255, 255, 255, 0.88);
   border-bottom-color: var(--border);
 }
 

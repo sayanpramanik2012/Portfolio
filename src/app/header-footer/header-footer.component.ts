@@ -27,18 +27,8 @@ export class HeaderFooterComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit() {
     if (this.isBrowser) {
-      // Check for saved theme preference or default to dark mode
-      const savedTheme = localStorage.getItem('theme');
-      
-      // Default to dark mode if no preference is saved
-      if (savedTheme === 'light') {
-        this.isDarkMode = false;
-        document.body.classList.remove('dark-theme');
-      } else {
-        // Dark mode is default (savedTheme === 'dark' or no savedTheme)
-        this.isDarkMode = true;
-        document.body.classList.add('dark-theme');
-      }
+      this.isDarkMode = localStorage.getItem('theme') === 'dark';
+      document.body.classList.toggle('dark-theme', this.isDarkMode);
     }
   }
 
