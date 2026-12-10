@@ -16,7 +16,7 @@
   {
     "title": "ServiceNow Developer",
     "company": "CubeSimple",
-    "duration": "Apr 2026 – Present",
+    "duration": "Apr 2026 – Oct 2026",
     "description": "Implemented Now Assist AI to streamline incident and request submission. Designed and deployed Virtual Agent conversations and Flow Designer automations to accelerate ticket resolution across Microsoft Teams and the Service Portal, improving self-service adoption and user experience.",
     "hasCertificate": false,
     "certificateLink": "",
@@ -24,8 +24,7 @@
       "JavaScript",
       "NowAgent",
       "Scripting"
-    ],
-    "current": true
+    ]
   },
   {
     "title": "ServiceNow Analyst",
