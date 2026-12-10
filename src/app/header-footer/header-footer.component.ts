@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, AfterViewInit, OnDestroy, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, HostListener, OnInit, AfterViewInit, ElementRef, ViewChild, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
 @Component({
@@ -8,18 +8,20 @@ import { isPlatformBrowser } from '@angular/common';
   templateUrl: './header-footer.component.html',
   styleUrl: './header-footer.component.scss',
 })
-export class HeaderFooterComponent implements OnInit, AfterViewInit, OnDestroy {
+export class HeaderFooterComponent implements OnInit, AfterViewInit {
   activeTab = 'home';
   isMenuOpen = false;
   isScrolled = false;
   showScrollToTop = false;
   showContactPopup = false;
   isDarkMode = false;
-  isScrolledToBottom = false;
   scrollProgress = 0;
   isBrowser: boolean;
 
-  private sectionObserver: IntersectionObserver | null = null;
+  @ViewChild('siteHeader') private siteHeader!: ElementRef<HTMLElement>;
+  @ViewChild('mainContent') private mainContent!: ElementRef<HTMLElement>;
+
+  private sections: HTMLElement[] = [];
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
     this.isBrowser = isPlatformBrowser(this.platformId);
@@ -33,54 +35,39 @@ export class HeaderFooterComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    if (this.isBrowser) {
-      this.setupSectionObserver();
-    }
+    if (!this.isBrowser) return;
+
+    this.sections = Array.from(
+      this.mainContent.nativeElement.querySelectorAll<HTMLElement>(':scope > section[id]')
+    );
+    requestAnimationFrame(() => this.onWindowScroll());
   }
 
-  ngOnDestroy(): void {
-    if (this.sectionObserver) {
-      this.sectionObserver.disconnect();
-    }
-  }
-
-  private setupSectionObserver(): void {
-    const sections = [
-      { id: 'home',  tab: 'home' },
-      { id: 'work',  tab: 'work' },
-      { id: 'about', tab: 'about' },
-    ];
-
-    this.sectionObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const matched = sections.find(s => s.id === entry.target.id);
-          if (matched) this.activeTab = matched.tab;
-        }
-      });
-    }, { threshold: 0.3, rootMargin: '-10% 0px -60% 0px' });
-
-    sections.forEach(s => {
-      const el = document.getElementById(s.id);
-      if (el) this.sectionObserver!.observe(el);
-    });
-  }
-
-  @HostListener('window:scroll', [])
+  @HostListener('window:scroll')
+  @HostListener('window:resize')
   onWindowScroll() {
     if (this.isBrowser) {
       this.isScrolled = window.pageYOffset > 50;
       this.showScrollToTop = window.pageYOffset > 300;
-      this.isScrolledToBottom = window.pageYOffset > 200;
 
       const scrolled = window.scrollY;
       const total = document.documentElement.scrollHeight - window.innerHeight;
       this.scrollProgress = total > 0 ? (scrolled / total) * 100 : 0;
-    }
-  }
 
-  setActiveTab(tab: string) {
-    this.activeTab = tab;
+      if (!this.sections.length) return;
+
+      // A section becomes active when its start crosses a line below the fixed header.
+      const readingLine = Math.max(
+        this.siteHeader.nativeElement.getBoundingClientRect().bottom + 24,
+        window.innerHeight * 0.2
+      );
+      let current = this.sections[0].id;
+      for (const section of this.sections) {
+        if (section.getBoundingClientRect().top > readingLine) break;
+        current = section.id;
+      }
+      this.activeTab = current;
+    }
   }
 
   toggleMenu() {

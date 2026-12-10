@@ -1,8 +1,8 @@
-<header [class.active]="isMenuOpen" [class.scrolled]="isScrolled">
+<header #siteHeader [class.active]="isMenuOpen" [class.scrolled]="isScrolled">
   <div class="scroll-progress" [style.width]="scrollProgress + '%'"></div>
   <div class="header-container">
 
-    <a href="#home" class="brand-logo" (click)="closeMenu(); setActiveTab('home')">
+    <a href="#home" class="brand-logo" (click)="closeMenu()">
       <div class="brand-monogram">SP</div>
       <div class="brand-meta">
         <span class="brand-name">Sayan Pramanik</span>
@@ -17,35 +17,38 @@
       <ul>
         <li>
           <a href="#home"
-            (click)="closeMenu(); setActiveTab('home')"
-            [class.active]="activeTab === 'home'">
+            (click)="closeMenu()"
+            [class.active]="activeTab === 'home' && !showContactPopup"
+            [attr.aria-current]="activeTab === 'home' && !showContactPopup ? 'location' : null">
             <span class="nav-num">01.</span>
             <span>Cockpit</span>
           </a>
         </li>
         <li>
           <a href="#work"
-            (click)="closeMenu(); setActiveTab('work')"
-            [class.active]="activeTab === 'work'">
+            (click)="closeMenu()"
+            [class.active]="activeTab === 'work' && !showContactPopup"
+            [attr.aria-current]="activeTab === 'work' && !showContactPopup ? 'location' : null">
             <span class="nav-num">02.</span>
             <span>Systems &amp; Work</span>
           </a>
         </li>
         <li>
           <a href="#about"
-            (click)="closeMenu(); setActiveTab('about')"
-            [class.active]="activeTab === 'about'">
+            (click)="closeMenu()"
+            [class.active]="activeTab === 'about' && !showContactPopup"
+            [attr.aria-current]="activeTab === 'about' && !showContactPopup ? 'location' : null">
             <span class="nav-num">03.</span>
             <span>Capabilities</span>
           </a>
         </li>
         <li>
-          <a href="#contact"
-            (click)="closeMenu(); setActiveTab('contact'); openContactPopup()"
-            [class.active]="activeTab === 'contact'">
+          <button type="button"
+            (click)="closeMenu(); openContactPopup()"
+            [class.active]="showContactPopup">
             <span class="nav-num">04.</span>
             <span>Transmission</span>
-          </a>
+          </button>
         </li>
       </ul>
     </nav>
@@ -79,7 +82,7 @@
   </div>
 </header>
 
-<main id="main-content">
+<main #mainContent id="main-content">
   <section id="home" class="section">
     <app-home (openContact)="openContactPopup()"></app-home>
   </section>
@@ -94,7 +97,7 @@
 </main>
 
 <!-- Modern Minimal CTA Section -->
-<section class="cta-section">
+<section id="contact" class="cta-section">
   <div class="cta-container">
     <div class="cta-card">
       <div class="cta-eyebrow">
@@ -148,9 +151,9 @@
       <div class="footer-nav-col">
         <span class="footer-col-header">NAVIGATION</span>
         <ul>
-          <li><a href="#home" (click)="setActiveTab('home')">Home</a></li>
-          <li><a href="#work" (click)="setActiveTab('work')">Work</a></li>
-          <li><a href="#about" (click)="setActiveTab('about')">About</a></li>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
           <li><a href="#contact" (click)="openContactPopup()">Contact</a></li>
         </ul>
       </div>

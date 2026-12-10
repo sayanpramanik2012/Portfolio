@@ -48,7 +48,7 @@ Showcase-ready portfolio for **Sayan Pramanik** — Full Stack Developer and Ser
 ## Professional Experience
 
 - **AI Transformation Lead · CubeSimple** (Oct 2026 – Present)
-- **ServiceNow Developer · CubeSimple** (Apr 2026 – Present)
+- **ServiceNow Developer · CubeSimple** (Apr 2026 – Oct 2026)
 - **ServiceNow Analyst · CubeSimple** (Sep 2025 – Apr 2026)
 - **Software Engineer · Innoart Technologies** (Sep 2024 – Jun 2025)
 - **Associate Software Engineer · Innoart Technologies** (Aug 2023 – Sep 2024)
@@ -62,9 +62,10 @@ Showcase-ready portfolio for **Sayan Pramanik** — Full Stack Developer and Ser
 |---|---|---|
 | **Market Data Portfolio** | Angular, RxJS, REST APIs | [Live](https://mportfolio.sayanpk.in/) |
 | **Buff Discord Music Bot** | Python, Discord API, FFmpeg, Docker | [GitHub](https://github.com/sayanpramanik2012/Buff-Discord-MusicPlayer) |
-| **Microsoft Rewards Automation** | Python, Selenium | [GitHub](https://github.com/sayanpramanik2012/Microsoft-rewards-Automation) |
 | **Calendar Event Manager** | Python, Google Calendar API | [Demo](https://sayanpramanik2012.github.io/Calendar-Manager/) |
-| **Web Multiplayer Snake Game** | Node.js, Socket.io | [GitHub](https://github.com/sayanpramanik2012/WEB-based-Multiplayer-snake-game) |
+
+
+**Atla & AI agent tooling:** A self-hosted Hermes Agent setup with Basic Memory over MCP, a native Gmail automation plugin, and reusable agent skills.
 
 ---
 

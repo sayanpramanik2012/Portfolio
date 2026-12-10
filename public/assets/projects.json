@@ -57,19 +57,6 @@
     "certificateLink": ""
   },
   {
-    "title": "Microsoft Rewards Automation",
-    "duration": "Jan 2024 - Feb 2024",
-    "description": "Authored an autonomous browser automation utility using Selenium WebDriver to execute daily reward flows. Implemented jittered delays, anti-detection wait patterns, robust XPath fallbacks, and comprehensive execution logging to eliminate manual routine effort.",
-    "skills": ["Python", "Selenium", "Web Automation", "XPath / CSS", "Async Logic", "Logging"],
-    "category": "automation",
-    "systemType": "RPA Automation",
-    "icon": "fas fa-robot",
-    "show_project": true,
-    "link": "https://github.com/sayanpramanik2012/Microsoft-rewards-Automation",
-    "hasCertificate": false,
-    "certificateLink": ""
-  },
-  {
     "title": "RP Server Development",
     "duration": "Jun 2022 - Feb 2023",
     "description": "Architected and deployed a persistent GTA V multiplayer roleplay server on RAGE MP. Engineered complex economic systems, real-time inventory synchronization, dynamic housing, and vehicle physics state machines with a relational database backend.",
@@ -84,19 +71,6 @@
     "certificateLink": "GTABestProject.jpg"
   },
   {
-    "title": "WEB-based Multiplayer Game",
-    "duration": "Mar 2022 - Apr 2022",
-    "description": "Engineered a low-latency real-time multiplayer browser game developed during an HCL Technologies internship. Implemented a full-duplex WebSocket architecture with Socket.io, lightweight tick synchronization loops, and responsive client input reconciliation.",
-    "skills": ["JavaScript", "Node.js", "WebSockets", "Socket.io", "Real-Time Protocol", "HCL Internship"],
-    "category": "gaming",
-    "systemType": "WebSocket Game Engine",
-    "icon": "fas fa-network-wired",
-    "show_project": true,
-    "link": "https://github.com/sayanpramanik2012/WEB-based-Multiplayer-snake-game",
-    "hasCertificate": false,
-    "certificateLink": ""
-  },
-  {
     "title": "Calendar Event Manager",
     "duration": "Jun 2022 - Jul 2022",
     "description": "Built a desktop productivity suite integrating directly with the Google Calendar API via OAuth 2.0. Features multi-calendar synchronization, conflict detection, responsive date pickers, and native modal feedback to streamline event scheduling.",
@@ -106,32 +80,6 @@
     "icon": "fas fa-calendar-check",
     "show_project": true,
     "link": "https://sayanpramanik2012.github.io/Calendar-Manager/",
-    "hasCertificate": false,
-    "certificateLink": ""
-  },
-  {
-    "title": "Multiplayer Turtle Game",
-    "duration": "Feb 2022 - Feb 2022",
-    "description": "Created a local multi-user competitive desktop game utilizing Python's graphics subsystem. Designed a deterministic tick loop, 2D vector collision detection, dynamic boundary conditions, and simultaneous keyboard input mapping.",
-    "skills": ["Python", "Game Loop", "Collision Detection", "Vector Math", "Desktop"],
-    "category": "desktop",
-    "systemType": "Local Game Loop",
-    "icon": "fas fa-chess-board",
-    "show_project": true,
-    "link": "https://github.com/sayanpramanik2012/Turtle-Multiplayer-game",
-    "hasCertificate": false,
-    "certificateLink": ""
-  },
-  {
-    "title": "Medicine Reminder",
-    "duration": "Nov 2021 - Dec 2021",
-    "description": "Developed a Windows desktop application to automate healthcare dosage compliance with background daemon scheduling, persistent schedule catalogs, and native system tray notifications.",
-    "skills": ["Python", "Tkinter", "Daemon Scheduling", "System Notifications", "Desktop App"],
-    "category": "desktop",
-    "systemType": "Windows Daemon Utility",
-    "icon": "fas fa-bell",
-    "show_project": true,
-    "link": "https://github.com/sayanpramanik2012/Medicine-Reminder",
     "hasCertificate": false,
     "certificateLink": ""
   }
