@@ -5,7 +5,7 @@
     "description": "Production-grade stock portfolio management platform featuring real-time market data ingestion, dynamic multi-asset holdings tracking, unrealized/realized P&L calculations, and financial transaction journaling. Built with a responsive Angular architecture, custom high-performance data tables, and client-side sorting & fuzzy filtering.",
     "skills": ["Angular", "TypeScript", "RxJS", "SCSS", "REST APIs", "State Management", "Data Visualization", "Responsive UI"],
     "show_project": true,
-    "link": "https://market.projmain.duckdns.org/",
+    "link": "https://mportfolio.sayanpk.in/",
     "hasCertificate": false,
     "certificateLink": "",
     "category": "featured"
@@ -13,10 +13,10 @@
   {
     "title": "NowLayer",
     "duration": "2025 - Present",
-    "description": "A standalone Windows media overlay that keeps music controls and video Picture-in-Picture visible above borderless-windowed games and applications—with game-safe click-through input safety. Features live track/artist/artwork metadata from Windows media sessions, 16:9 video mirroring, and zero background bloat.",
+    "description": "A standalone Windows media overlay that keeps music controls and video Picture-in-Picture visible above borderless-windowed games and applications—with game-safe click-through input safety. Features Windows media controls, 16:9 picture-in-picture, performance monitoring, clock, countdowns, and alarms.",
     "skills": ["Windows OS", "Media Session API", "PiP Video", "Click-Through Safety", "Desktop Utility", "System Overlay"],
     "show_project": true,
-    "link": "https://github.com/sayanpramanik2012/NowLayer/releases",
+    "link": "https://sayanpramanik2012.github.io/NowLayer/",
     "hasCertificate": false,
     "certificateLink": "",
     "category": "featured"
