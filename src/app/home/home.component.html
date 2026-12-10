@@ -10,61 +10,35 @@
       <div class="hero-cockpit-text">
         
         <!-- Status & Engineering Role Eyebrow -->
-        <div class="hero-station-eyebrow" (click)="openContactPopup()">
+        <div class="hero-station-eyebrow">
           <span class="radar-ping">
             <span class="radar-circle"></span>
             <span class="radar-core"></span>
           </span>
-          <span class="eyebrow-code">SAYAN PRAMANIK · Full Stack Developer and ServiceNow AI Transform Lead</span>
+          <span class="eyebrow-code">Sayan Pramanik</span>
         </div>
 
         <!-- Distinct Hero Headline -->
         <h1 class="hero-cockpit-title">
-          Engineering <span class="text-gradient">high-velocity</span> web platforms &amp; autonomous enterprise systems.
+          Full Stack Developer and <span class="text-gradient">ServiceNow AI Transform Lead</span>
         </h1>
 
         <!-- Technical Narrative -->
         <p class="hero-cockpit-desc">
-          I build full stack applications and lead ServiceNow AI transformation at <strong>CubeSimple</strong>, with 3+ years of experience delivering software across enterprise and product teams.
-          Specialized in reactive Angular SPAs, native Windows tools with click-through safety, and Now Assist AI workflows that eliminate operational overhead.
+          I build Angular applications and lead ServiceNow AI transformation at <strong>CubeSimple</strong>.
+          My work includes AI assistants, workflow automation, and API integrations that help enterprise teams resolve requests faster.
         </p>
-
-        <!-- Engineering Vectors Deck -->
-        <div class="hero-vectors-deck">
-          <div class="vector-chip">
-            <div class="v-icon-wrap"><i class="fas fa-bolt"></i></div>
-            <div class="v-meta">
-              <span class="v-name">Enterprise Automation</span>
-              <span class="v-sub">ServiceNow · Now Assist AI · Flow Designer</span>
-            </div>
-          </div>
-          <div class="vector-chip">
-            <div class="v-icon-wrap"><i class="fab fa-angular"></i></div>
-            <div class="v-meta">
-              <span class="v-name">Reactive Frontends</span>
-              <span class="v-sub">Angular 19 · RxJS Pipelines · TypeScript</span>
-            </div>
-          </div>
-          <div class="vector-chip">
-            <div class="v-icon-wrap"><i class="fab fa-windows"></i></div>
-            <div class="v-meta">
-              <span class="v-name">Native Desktop &amp; Tools</span>
-              <span class="v-sub">Win32 C# Overlays · Manifest V3 Extensions</span>
-            </div>
-          </div>
-        </div>
 
         <!-- Action Controls & Social Nodes -->
         <div class="hero-cockpit-actions">
           <div class="cockpit-buttons-group">
-            <button class="btn-cockpit-primary" (click)="scrollToSection('work')">
-              <i class="fas fa-layer-group"></i>
-              <span>Explore Flagship Systems</span>
-              <i class="fas fa-arrow-right arrow-icon"></i>
+            <button class="btn-cockpit-primary" (click)="requestResume.emit()">
+              <i class="fas fa-download" aria-hidden="true"></i>
+              <span>Download Résumé</span>
             </button>
-            <button class="btn-cockpit-secondary" (click)="openContactPopup()">
-              <i class="fas fa-paper-plane"></i>
-              <span>Initiate Contact</span>
+            <button class="btn-cockpit-secondary" (click)="scrollToSection('work')">
+              <i class="fas fa-layer-group" aria-hidden="true"></i>
+              <span>See Projects &amp; Experience</span>
             </button>
           </div>
 
@@ -75,7 +49,7 @@
             <a href="https://in.linkedin.com/in/sayan-pramanik001" target="_blank" rel="noopener noreferrer" class="social-node-btn" aria-label="LinkedIn" title="LinkedIn Profile">
               <i class="fab fa-linkedin-in"></i>
             </a>
-            <button (click)="openContactPopup()" class="social-node-btn" aria-label="Email" title="Direct Transmission">
+            <button (click)="openContactPopup()" class="social-node-btn" aria-label="Email" title="Contact Sayan">
               <i class="fas fa-envelope"></i>
             </button>
           </div>
@@ -179,9 +153,9 @@
         <span class="eyebrow-bullet"></span>
         <span>INTERACTIVE ENGINEERING LAB</span>
       </div>
-      <h2 class="lab-title">Test-drive real systems I've engineered.</h2>
+      <h2 class="lab-title">Interactive project demos</h2>
       <p class="lab-subtitle">
-        Click between live interactive architectures below to simulate enterprise workflows, real-time data streaming, and media pipelines.
+        Explore short simulations of a market dashboard, a Windows overlay, a JSON inspector, and ServiceNow incident triage.
       </p>
     </div>
 

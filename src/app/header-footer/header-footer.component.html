@@ -30,7 +30,7 @@
             [class.active]="activeTab === 'work' && !showContactPopup"
             [attr.aria-current]="activeTab === 'work' && !showContactPopup ? 'location' : null">
             <span class="nav-num">02.</span>
-            <span>Systems &amp; Work</span>
+            <span>Projects &amp; Experience</span>
           </a>
         </li>
         <li>
@@ -39,7 +39,7 @@
             [class.active]="activeTab === 'about' && !showContactPopup"
             [attr.aria-current]="activeTab === 'about' && !showContactPopup ? 'location' : null">
             <span class="nav-num">03.</span>
-            <span>Capabilities</span>
+            <span>Skills &amp; Education</span>
           </a>
         </li>
         <li>
@@ -47,7 +47,7 @@
             (click)="closeMenu(); openContactPopup()"
             [class.active]="showContactPopup">
             <span class="nav-num">04.</span>
-            <span>Transmission</span>
+            <span>Contact</span>
           </button>
         </li>
       </ul>
@@ -55,7 +55,7 @@
 
     <div class="header-actions">
       <button class="header-btn-subtle" (click)="openContactPopup()" aria-label="Contact">
-        <span>Connect</span>
+        <span>Contact</span>
         <i class="fas fa-arrow-up-right-from-square"></i>
       </button>
 
@@ -84,7 +84,7 @@
 
 <main #mainContent id="main-content">
   <section id="home" class="section">
-    <app-home (openContact)="openContactPopup()"></app-home>
+    <app-home (openContact)="openContactPopup()" (requestResume)="downloadResume()"></app-home>
   </section>
 
   <section id="work" class="section">
@@ -104,9 +104,9 @@
         <span class="eyebrow-bullet"></span>
         <span>GET IN TOUCH</span>
       </div>
-      <h2 class="cta-title">Let's build something extraordinary together.</h2>
+      <h2 class="cta-title">Let’s talk about your team.</h2>
       <p class="cta-desc">
-        Whether you have an enterprise automation project, a web application to build, or simply want to connect — I'm always open to discussing new opportunities.
+        I’m open to full stack engineering and ServiceNow AI roles, including remote opportunities.
       </p>
       <div class="cta-actions">
         <button class="btn-solid" (click)="openContactPopup()">

@@ -9,6 +9,7 @@ import { isPlatformBrowser } from '@angular/common';
 })
 export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
   @Output() openContact = new EventEmitter<void>();
+  @Output() requestResume = new EventEmitter<void>();
   @ViewChild('heroStats') heroStatsRef!: ElementRef;
 
   stats = [
