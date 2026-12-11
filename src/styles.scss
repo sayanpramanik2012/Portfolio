@@ -4612,3 +4612,62 @@ body:not(.dark-theme) .hero-cockpit-actions .btn-cockpit-primary {
 @media (prefers-reduced-motion: reduce) {
   [data-spotlight]::after { transition: none; }
 }
+
+
+/* Make project destinations recognizable and responsive to hover and keyboard focus. */
+.case-info-col .case-actions {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.case-info-col .case-actions :is(.case-primary-link, .case-secondary-link) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--r-full);
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-size: .85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+.case-info-col .case-actions :is(.case-primary-link, .case-secondary-link)::after {
+  content: '↗';
+  font-size: 1em;
+  line-height: 1;
+  transition: transform .18s ease;
+}
+
+.case-info-col .case-actions :is(.case-primary-link, .case-secondary-link):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .case-info-col .case-actions :is(.case-primary-link, .case-secondary-link):hover {
+    color: #fff;
+    background: #0369a1;
+    border-color: #0369a1;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(3, 105, 161, .25);
+  }
+  .case-info-col .case-actions :is(.case-primary-link, .case-secondary-link):hover::after {
+    transform: translate(3px, -3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-info-col .case-actions :is(.case-primary-link, .case-secondary-link),
+  .case-info-col .case-actions :is(.case-primary-link, .case-secondary-link)::after {
+    transition: none;
+  }
+  .case-info-col .case-actions :is(.case-primary-link, .case-secondary-link):hover,
+  .case-info-col .case-actions :is(.case-primary-link, .case-secondary-link):hover::after {
+    transform: none;
+  }
+}
