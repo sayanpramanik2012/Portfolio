@@ -11,7 +11,8 @@
       "Now Assist",
       "AI Workflow Automation"
     ],
-    "current": true
+    "current": true,
+    "certificateType": "ServiceNow Certification"
   },
   {
     "title": "ServiceNow Developer",

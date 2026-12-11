@@ -20,16 +20,16 @@ Showcase-ready portfolio for **Sayan Pramanik** — Full Stack Developer and Ser
 
 | Feature | Details |
 |---|---|
-| **Hero section** | Animated particle background, typing effect, floating profile ring, stats bar |
+| **Homepage** | Role, resume download, capabilities, and selected outcomes |
 | **Experience** | Card grid with gradient accents and certificate/letter viewer |
 | **Projects** | Filterable grid with live links, certificates, and hover glow effects |
-| **Skills** | Icon grid with animated progress bars and detail popup |
+| **Skills** | Filterable examples of where and how each skill was used |
 | **Education** | Animated vertical timeline |
 | **Achievements** | Medal cards (Google HashCode, Kickstart, Code Kaze) |
 | **Contact form** | EmailJS-powered with loading states and toast notifications |
 | **Dark / Light mode** | Persisted to `localStorage`, defaults to light |
 | **Fully responsive** | Mobile (320 px) → Tablet → Desktop (1240 px+) |
-| **Certificate viewer** | Zoom, pan, fullscreen, download |
+| **Credential viewer** | Zoom, drag to pan, fullscreen, and download |
 
 ---
 

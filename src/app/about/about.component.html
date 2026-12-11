@@ -17,7 +17,7 @@
     <div class="academic-credentials-grid">
       <div
         *ngFor="let edu of educations; let i = index"
-        class="academic-card"
+        class="academic-card" data-spotlight
         [class.featured-degree]="i === 0"
         [style.animationDelay]="(i * 0.12) + 's'">
 
@@ -61,7 +61,7 @@
       </div>
       <h2 class="about-title">Skills, tools &amp; architectures.</h2>
       <p class="about-subtitle">
-        Production-tested technical competencies across frontend, enterprise automation, backend APIs, and systems engineering.
+        Select a skill to see where I used it and the decisions I made.
       </p>
     </div>
 
@@ -79,33 +79,19 @@
 
     <!-- Capabilities Grid -->
     <div class="capabilities-grid">
-      <div
-        *ngFor="let skill of filteredSkills; let i = index"
-        class="capability-card"
-        [style.animationDelay]="(i * 0.03) + 's'"
+      <button type="button" *ngFor="let skill of filteredSkills"
+        class="capability-card" data-spotlight
+        [attr.aria-label]="'How I used ' + skill.name"
         (click)="openSkillPopup(skill)">
-        
-        <div class="capability-card-header">
-          <div class="capability-icon-box">
-            <i [class]="skill.icon"></i>
-          </div>
-          <span class="proficiency-tag" [attr.data-prof]="skill.proficiency">
-            {{ skill.proficiency }}
-          </span>
-        </div>
-
-        <div class="capability-card-body">
-          <h3 class="capability-name">{{ skill.name }}</h3>
-          <p class="capability-desc">{{ skill.details }}</p>
-        </div>
-
-        <div class="capability-card-footer">
-          <span class="inspect-action">
-            <span>Inspect detail</span>
-            <i class="fas fa-chevron-right"></i>
-          </span>
-        </div>
-      </div>
+        <span class="capability-card-header">
+          <span class="capability-icon-box"><i [class]="skill.icon" aria-hidden="true"></i></span>
+        </span>
+        <span class="capability-card-body">
+          <span class="capability-name">{{ skill.name }}</span>
+          <span class="capability-desc">{{ skill.project }}</span>
+        </span>
+        <span class="inspect-action">How I used it <i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+      </button>
     </div>
   </div>
 </section>
@@ -121,9 +107,15 @@
     </div>
     <div class="popup-title-wrap">
       <h3>{{ selectedSkill.name }}</h3>
-      <span class="popup-proficiency-badge">{{ selectedSkill.proficiency }}</span>
     </div>
-    <p class="popup-details-text">{{ selectedSkill.details }}</p>
+    <div class="skill-evidence">
+      <h4>Where I used it</h4>
+      <p>{{ selectedSkill.project }}</p>
+      <h4>What I did</h4>
+      <p>{{ selectedSkill.details }}</p>
+      <h4>How I approach it</h4>
+      <p>{{ selectedSkill.approach }}</p>
+    </div>
     <div class="popup-modal-footer">
       <button class="popup-done-btn" (click)="closeSkillPopup()">Done</button>
     </div>
@@ -148,7 +140,7 @@
 
     <div class="achievements-showcase-grid">
       <!-- Achievement 1: Code Kaze (Gold) -->
-      <div class="honor-card gold-tier">
+      <div class="honor-card gold-tier" data-spotlight>
         <div class="honor-medal-wrap gold">
           <i class="fas fa-trophy"></i>
         </div>
@@ -164,7 +156,7 @@
       </div>
 
       <!-- Achievement 2: Google Hashcode -->
-      <div class="honor-card global-tier">
+      <div class="honor-card global-tier" data-spotlight>
         <div class="honor-medal-wrap blue">
           <i class="fas fa-globe"></i>
         </div>
@@ -180,7 +172,7 @@
       </div>
 
       <!-- Achievement 3: Google Kickstart -->
-      <div class="honor-card algorithmic-tier">
+      <div class="honor-card algorithmic-tier" data-spotlight>
         <div class="honor-medal-wrap purple">
           <i class="fas fa-code-branch"></i>
         </div>
@@ -196,7 +188,7 @@
       </div>
 
       <!-- Achievement 4: LeetCode Algorithmic Problem Solving Card -->
-      <div class="honor-card leetcode-tier">
+      <div class="honor-card leetcode-tier" data-spotlight>
         <div class="honor-medal-wrap orange">
           <i class="fas fa-code"></i>
         </div>

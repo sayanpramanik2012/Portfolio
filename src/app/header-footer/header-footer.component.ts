@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, AfterViewInit, ElementRef, ViewChild, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, HostListener, OnInit, AfterViewInit, OnDestroy, NgZone, ElementRef, ViewChild, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
 @Component({
@@ -8,7 +8,8 @@ import { isPlatformBrowser } from '@angular/common';
   templateUrl: './header-footer.component.html',
   styleUrl: './header-footer.component.scss',
 })
-export class HeaderFooterComponent implements OnInit, AfterViewInit {
+export class HeaderFooterComponent implements OnInit, AfterViewInit, OnDestroy {
+  readonly currentYear = new Date().getFullYear();
   activeTab = 'home';
   isMenuOpen = false;
   isScrolled = false;
@@ -22,8 +23,13 @@ export class HeaderFooterComponent implements OnInit, AfterViewInit {
   @ViewChild('mainContent') private mainContent!: ElementRef<HTMLElement>;
 
   private sections: HTMLElement[] = [];
+  private spotlightEvents?: AbortController;
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: object,
+    private zone: NgZone,
+    private host: ElementRef<HTMLElement>,
+  ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
 
@@ -41,7 +47,27 @@ export class HeaderFooterComponent implements OnInit, AfterViewInit {
       this.mainContent.nativeElement.querySelectorAll<HTMLElement>(':scope > section[id]')
     );
     requestAnimationFrame(() => this.onWindowScroll());
+    this.spotlightEvents = new AbortController();
+    const signal = this.spotlightEvents.signal;
+    this.zone.runOutsideAngular(() => {
+      this.host.nativeElement.addEventListener('pointermove', this.onSpotlightMove, { passive: true, signal });
+    });
   }
+
+  ngOnDestroy(): void {
+    this.spotlightEvents?.abort();
+  }
+
+  private onSpotlightMove = (event: PointerEvent): void => {
+    if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return;
+
+    const card = event.target.closest<HTMLElement>('[data-spotlight]');
+    if (!card) return;
+
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`);
+    card.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`);
+  };
 
   @HostListener('window:scroll')
   @HostListener('window:resize')

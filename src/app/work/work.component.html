@@ -8,20 +8,19 @@
         <span class="eyebrow-bullet"></span>
         <span>SELECTED WORK</span>
       </div>
-      <h2 class="work-title">Featured Systems &amp; Case Studies</h2>
+      <h2 class="work-title">Featured Projects</h2>
       <p class="work-subtitle">
-        A deep look at applications, enterprise workflows, and autonomous tools I've engineered.
-        Each project highlights real architectural decisions and measurable impact.
+        A selection of products I built and the engineering decisions behind them.
       </p>
     </div>
 
     <!-- Flagship Case Studies List -->
-    <div class="case-studies-list" (mousemove)="onGridMouseMove($event)">
+    <div class="case-studies-list">
 
       <!-- ============================================================
            CASE STUDY 01: MPortfolio (Production Stock Portfolio Platform)
            ============================================================ -->
-      <article class="case-study-card">
+      <article class="case-study-card" data-spotlight>
         <!-- Visual Architecture Mock: Real App Screenshots & Toggle -->
         <div class="case-mock-col">
           <div class="mock-window mportfolio-window">
@@ -87,28 +86,11 @@
 
           <h3 class="case-heading">MPortfolio — Real-Time Stock Analytics &amp; Journal</h3>
 
-          <p class="case-summary">
-            A production-grade financial portfolio dashboard engineering high-frequency market quote ingestion,
-            automated P&amp;L balance calculation, dynamic multi-asset holdings allocation, and granular transaction journaling.
-          </p>
-
+          <p class="case-summary">MPortfolio is a stock portfolio tracker for Indian investors. I built the Angular dashboard, holdings and transaction views, and reporting tools.</p>
           <ul class="case-highlights">
-            <li><i class="fas fa-check-circle"></i> Live Sensex, Nifty &amp; sectoral index ticker stream with real-time price updates</li>
-            <li><i class="fas fa-check-circle"></i> Automated portfolio ledger calculating realized vs. unrealized P&amp;L dynamically</li>
-            <li><i class="fas fa-check-circle"></i> Responsive Angular dashboard with custom data-grids, sorting, and search filtering</li>
-            <li><i class="fas fa-check-circle"></i> Transaction journaling tracking quantity, average buy rate, and sell history</li>
+            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Track holdings, transactions, and realized and unrealized gains.</li>
+            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Review portfolio activity through searchable tables and reports.</li>
           </ul>
-
-          <div class="case-metrics-row">
-            <div class="c-metric">
-              <span class="c-metric-val">&lt;150ms</span>
-              <span class="c-metric-lbl">Feed render latency</span>
-            </div>
-            <div class="c-metric">
-              <span class="c-metric-val">100%</span>
-              <span class="c-metric-lbl">Ledger precision</span>
-            </div>
-          </div>
 
           <div class="case-tech-pills">
             <span>Angular</span>
@@ -122,8 +104,7 @@
 
           <div class="case-actions">
             <a href="https://mportfolio.sayanpk.in/" target="_blank" rel="noopener noreferrer" class="case-primary-link">
-              <span>Visit MPortfolio</span>
-              <i class="fas fa-arrow-up-right-from-square"></i>
+              <span>Open MPortfolio</span>
             </a>
           </div>
         </div>
@@ -132,7 +113,7 @@
       <!-- ============================================================
            CASE STUDY 02: NowLayer (Windows Native Media & PiP Overlay)
            ============================================================ -->
-      <article class="case-study-card">
+      <article class="case-study-card" data-spotlight>
         <!-- Visual Architecture Mock: Windows Overlay Simulation -->
         <div class="case-mock-col">
           <div class="mock-window nowlayer-window">
@@ -197,28 +178,11 @@
 
           <h3 class="case-heading">NowLayer — Windows Media &amp; Performance Overlay</h3>
 
-          <p class="case-summary">
-            A standalone, lightweight Windows media overlay engine that keeps music controls and video Picture-in-Picture
-            visible above borderless-windowed games. It also offers performance monitoring, a clock, countdowns, and alarms.
-          </p>
-
+          <p class="case-summary">NowLayer adds music controls, picture-in-picture video, and system monitoring over borderless Windows games.</p>
           <ul class="case-highlights">
-            <li><i class="fas fa-check-circle"></i> Game-safe click-through mode: locks overlay so all mouse clicks pass directly into games</li>
-            <li><i class="fas fa-check-circle"></i> Synchronized with Windows Media Session API for live track metadata, art, and timeline</li>
-            <li><i class="fas fa-check-circle"></i> Native Video Picture-in-Picture mirroring 16:9 views without browser extension bloat</li>
-            <li><i class="fas fa-check-circle"></i> Customizable performance overlay with FPS, frame time, and system usage where supported</li>
+            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Lock widgets so mouse input reaches the game.</li>
+            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Show supported performance metrics, clocks, timers, and alarms.</li>
           </ul>
-
-          <div class="case-metrics-row">
-            <div class="c-metric">
-              <span class="c-metric-val">FPS</span>
-              <span class="c-metric-lbl">Foreground game performance</span>
-            </div>
-            <div class="c-metric">
-              <span class="c-metric-val">Lock</span>
-              <span class="c-metric-lbl">Click-through mode</span>
-            </div>
-          </div>
 
           <div class="case-tech-pills">
             <span>Windows OS</span>
@@ -230,13 +194,14 @@
           </div>
 
           <div class="case-actions">
-            <a href="https://github.com/sayanpramanik2012/NowLayer" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
-              <span>View repository on GitHub</span>
-              <i class="fab fa-github"></i>
-            </a>
             <a href="https://sayanpramanik2012.github.io/NowLayer/" target="_blank" rel="noopener noreferrer" class="case-primary-link">
-              <span>Official Site</span>
-              <i class="fas fa-arrow-up-right-from-square"></i>
+              <span>Product Website</span>
+            </a>
+            <a href="https://github.com/sayanpramanik2012/NowLayer/releases/latest" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
+              <span>Download for Windows</span>
+            </a>
+            <a href="https://github.com/sayanpramanik2012/NowLayer" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
+              <span>GitHub</span>
             </a>
           </div>
         </div>
@@ -245,7 +210,7 @@
       <!-- ============================================================
            CASE STUDY 03: FormatLens (Technical JSON & Log Side-Panel)
            ============================================================ -->
-      <article class="case-study-card">
+      <article class="case-study-card" data-spotlight>
         <!-- Visual Architecture Mock: Split Raw vs FormatLens Inspector -->
         <div class="case-mock-col">
           <div class="mock-window formatlens-window">
@@ -313,28 +278,11 @@
 
           <h3 class="case-heading">FormatLens — Readable JSON Beside Any Webpage</h3>
 
-          <p class="case-summary">
-            A developer productivity browser extension that converts minified JSON payloads, API responses, and technical server
-            logs on any webpage into an interactive side-panel view—without leaving your place or sending data anywhere.
-          </p>
-
+          <p class="case-summary">FormatLens lets developers inspect JSON, API payloads, and logs in a browser side panel.</p>
           <ul class="case-highlights">
-            <li><i class="fas fa-check-circle"></i> Side-panel integration via Manifest V3 keeping original webpage context in view</li>
-            <li><i class="fas fa-check-circle"></i> Triple-view inspector: Expandable Tree view, syntax-highlighted Pretty view, and Raw log view</li>
-            <li><i class="fas fa-check-circle"></i> Subtree search, node path copy, and rapid JSON validation for debugging APIs</li>
-            <li><i class="fas fa-check-circle"></i> Complete privacy: parses 100% locally in-browser with zero outbound network requests</li>
+            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Switch between tree, formatted, and raw views.</li>
+            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Search and copy values or paths. Parsing happens on the device.</li>
           </ul>
-
-          <div class="case-metrics-row">
-            <div class="c-metric">
-              <span class="c-metric-val">100%</span>
-              <span class="c-metric-lbl">Private (On-Device)</span>
-            </div>
-            <div class="c-metric">
-              <span class="c-metric-val">0</span>
-              <span class="c-metric-lbl">Page switches needed</span>
-            </div>
-          </div>
 
           <div class="case-tech-pills">
             <span>Browser Extension</span>
@@ -347,12 +295,16 @@
 
           <div class="case-actions">
             <a href="https://sayanpramanik2012.github.io/FormatLens-Extension/" target="_blank" rel="noopener noreferrer" class="case-primary-link">
-              <span>View product page</span>
-              <i class="fas fa-arrow-up-right-from-square"></i>
+              <span>Product Website</span>
+            </a>
+            <a href="https://chromewebstore.google.com/detail/formatlens/lokmbeeieeeipfhhebihonlhoaimnplo" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
+              <span>Chrome Web Store</span>
             </a>
             <a href="https://microsoftedge.microsoft.com/addons/detail/formatlens/bcmmmlkjhidiajameihckggdpbkigfci" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
-              <span>Get on Edge Add-ons</span>
-              <i class="fab fa-edge"></i>
+              <span>Edge Add-ons</span>
+            </a>
+            <a href="https://github.com/sayanpramanik2012/FormatLens-Extension" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
+              <span>GitHub</span>
             </a>
           </div>
         </div>
@@ -361,7 +313,7 @@
       <!-- ============================================================
            CASE STUDY 04: Transcript Capture for Teams (Local-First Extension)
            ============================================================ -->
-      <article class="case-study-card">
+      <article class="case-study-card" data-spotlight>
         <!-- Visual Architecture Mock: Meeting Transcript Extraction Pipeline -->
         <div class="case-mock-col">
           <div class="mock-window teams-window">
@@ -418,28 +370,11 @@
 
           <h3 class="case-heading">Transcript Capture for Microsoft Teams</h3>
 
-          <p class="case-summary">
-            A privacy-preserving browser extension engineered to capture full Microsoft Teams meeting transcripts,
-            verify every dialogue chunk via DOM mutation observers, and download a clean text file—operating 100% locally.
-          </p>
-
+          <p class="case-summary">Transcript Capture saves Microsoft Teams meeting transcripts as plain text with speaker names and timestamps.</p>
           <ul class="case-highlights">
-            <li><i class="fas fa-check-circle"></i> Automated DOM scraper observing Teams virtualized scroll views to capture every row</li>
-            <li><i class="fas fa-check-circle"></i> Row verification engine ensuring zero dialogue lines are omitted during scroll recycling</li>
-            <li><i class="fas fa-check-circle"></i> Instant export into structured, readable plain text files with timestamps and speaker tags</li>
-            <li><i class="fas fa-check-circle"></i> Strict local-first privacy architecture: zero audio or text sent to external servers</li>
+            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Scroll through the transcript and check for missing rows before export.</li>
+            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Process the transcript locally in the browser.</li>
           </ul>
-
-          <div class="case-metrics-row">
-            <div class="c-metric">
-              <span class="c-metric-val">100%</span>
-              <span class="c-metric-lbl">Row verification rate</span>
-            </div>
-            <div class="c-metric">
-              <span class="c-metric-val">0 Byte</span>
-              <span class="c-metric-lbl">Telemetry sent</span>
-            </div>
-          </div>
 
           <div class="case-tech-pills">
             <span>Microsoft Teams</span>
@@ -452,12 +387,16 @@
 
           <div class="case-actions">
             <a href="https://sayanpramanik2012.github.io/Microsoft-Meeting-Transcript-Downloader/" target="_blank" rel="noopener noreferrer" class="case-primary-link">
-              <span>View product page</span>
-              <i class="fas fa-arrow-up-right-from-square"></i>
+              <span>Product Website</span>
             </a>
             <a href="https://chromewebstore.google.com/detail/transcript-capture-for-te/jpjedogfaicjaabihkcpnghemkcbnlmm" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
-              <span>Get on Chrome Web Store</span>
-              <i class="fab fa-chrome"></i>
+              <span>Chrome Web Store</span>
+            </a>
+            <a href="https://microsoftedge.microsoft.com/addons/detail/transcript-capture-for-te/ikpbmcpfaahlnofnmmjhcbafefngefka" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
+              <span>Edge Add-ons</span>
+            </a>
+            <a href="https://github.com/sayanpramanik2012/Microsoft-Meeting-Transcript-Downloader" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
+              <span>GitHub</span>
             </a>
           </div>
         </div>
@@ -472,23 +411,23 @@
           <span>PERSONAL ENGINEERING PROJECT</span>
         </div>
         <h3 id="agent-tooling-title" class="catalog-title">Atla &amp; AI agent tooling</h3>
-        <p class="work-subtitle">I built Atla on Hermes Agent to automate routine work and make past decisions easy to find across AI tools.</p>
+        <p class="work-subtitle">Atla brings together the agent I run, the integrations I build, and the procedures I write. It helps me automate repeat work and recover the context behind past decisions.</p>
       </div>
       <div class="agent-tooling-grid">
-        <article class="system-archive-card">
+        <article data-spotlight class="system-archive-card">
           <i class="fas fa-server" aria-hidden="true"></i>
           <h4 class="archive-card-title">Self-hosted Hermes Agent</h4>
-          <p class="archive-card-desc">I run Atla on a Raspberry Pi, use Discord to interact with it, and connect Basic Memory through MCP so AI tools can retrieve shared project knowledge.</p>
+          <p class="archive-card-desc">I run Hermes on a Raspberry Pi and use Discord to give it tasks. Basic Memory and MCP let connected AI tools retrieve the same project notes.</p>
         </article>
-        <article class="system-archive-card">
+        <article data-spotlight class="system-archive-card">
           <i class="fas fa-plug" aria-hidden="true"></i>
           <h4 class="archive-card-title">Gmail automation plugin</h4>
-          <p class="archive-card-desc">A native Hermes plugin that applies Gmail labels under a defined policy, verifies the results, and starts its worker on demand.</p>
+          <p class="archive-card-desc">I built a Hermes plugin that applies Gmail labels under a written policy and verifies every change. Its worker starts on demand.</p>
         </article>
-        <article class="system-archive-card">
+        <article data-spotlight class="system-archive-card">
           <i class="fas fa-list-check" aria-hidden="true"></i>
           <h4 class="archive-card-title">Custom agent skills</h4>
-          <p class="archive-card-desc">Reusable skills cover research briefs, Gmail classification, and engineering handoffs. They define the steps and checks so the workflow can be repeated across sessions.</p>
+          <p class="archive-card-desc">I wrote skills for research briefs, inbox classification, and engineering handoffs. Each one specifies what to read, what to do, and how to verify the result.</p>
         </article>
       </div>
     </section>
@@ -527,10 +466,10 @@
       </div>
 
       <!-- Catalog Bento Grid -->
-      <div class="catalog-grid" (mousemove)="onGridMouseMove($event)">
+      <div class="catalog-grid">
         <article
           *ngFor="let project of secondaryProjects; let i = index"
-          class="system-archive-card project-card"
+          data-spotlight class="system-archive-card project-card"
           [style.animationDelay]="(i * 0.07) + 's'"
           (click)="handleProjectClick(project)">
 
@@ -634,7 +573,7 @@
       </a>
     </div>
 
-    <div class="timeline-tree" (mousemove)="onGridMouseMove($event)">
+    <div class="timeline-tree">
       <!-- Timeline items -->
       <div
         *ngFor="let experience of experiences; let i = index"
@@ -649,7 +588,7 @@
           <div class="timeline-spine-line" *ngIf="i !== experiences.length - 1"></div>
         </div>
 
-        <div class="timeline-card experience-card">
+        <div class="timeline-card experience-card" data-spotlight>
           <div class="timeline-card-header">
             <div class="company-brand-group">
               <div class="company-monogram">
@@ -665,14 +604,13 @@
             </div>
 
             <div class="experience-action-cluster">
-              <div
-                class="verified-credential-btn"
+              <button type="button" class="verified-credential-btn"
                 *ngIf="experience.hasCertificate"
                 (click)="viewCertificate($event, experience)"
                 title="View Experience Letter / Credential Document">
                 <i class="fas fa-file-circle-check"></i>
                 <span>Verified Credential</span>
-              </div>
+              </button>
               <span class="experience-tenure">
                 <i class="far fa-calendar-alt"></i>
                 {{ experience.duration }}
@@ -711,10 +649,10 @@
   *ngIf="showCertificatePopup"
   [class.fullscreen-mode]="isFullscreen">
 
-  <div class="certificate-popup-content">
+  <div #certificateDialog class="certificate-popup-content" role="dialog" aria-modal="true" aria-labelledby="certificate-title">
     <div class="certificate-header">
       <div class="cert-title-block">
-        <h3>{{ certificateTitle }}</h3>
+        <h3 id="certificate-title">{{ certificateTitle }}</h3>
         <h4>{{ certificateType }}</h4>
       </div>
       <div class="certificate-controls">
@@ -724,22 +662,22 @@
         <button
           class="control-btn zoom-btn"
           title="Zoom Out"
-          [disabled]="(isImage && zoomLevel <= 1) || (!isImage && iframeZoomLevel <= 0.5)"
+          [disabled]="zoomLevel <= 1"
           (click)="zoomOut()">
           <i class="fas fa-minus"></i>
         </button>
         <span class="zoom-level">
-          {{ (isImage ? zoomLevel : iframeZoomLevel) * 100 | number:'1.0-0' }}%
+          {{ zoomLevel * 100 | number:'1.0-0' }}%
         </span>
         <button
           class="control-btn zoom-btn"
           title="Zoom In"
-          [disabled]="(isImage && zoomLevel >= 3) || (!isImage && iframeZoomLevel >= 3)"
+          [disabled]="zoomLevel >= 3"
           (click)="zoomIn()">
           <i class="fas fa-plus"></i>
         </button>
         <button
-          *ngIf="(isImage && zoomLevel !== 1) || (!isImage && iframeZoomLevel !== 1)"
+          *ngIf="zoomLevel !== 1"
           class="control-btn reset-btn"
           title="Reset Zoom"
           (click)="resetZoom()">
@@ -757,24 +695,19 @@
       </div>
     </div>
 
-    <div class="certificate-body" [class.scrollable]="zoomLevel > 1 || iframeZoomLevel > 1">
-      <div class="zoom-container" [style.transform]="'scale(' + zoomLevel + ')'">
-        <img
-          *ngIf="isImage"
-          [src]="certificateUrl"
-          [alt]="certificateTitle"
-          class="certificate-image"
-          loading="lazy"
-        />
-      </div>
-
-      <div class="iframe-zoom-container" [style.transform]="'scale(' + iframeZoomLevel + ')'" *ngIf="!isImage">
-        <iframe
-          [src]="certificateUrl"
-          class="certificate-iframe"
-          title="Certificate Document"
-          loading="lazy">
-        </iframe>
+    <div #certificateViewport class="certificate-body"
+      [class.scrollable]="zoomLevel > 1"
+      [class.dragging]="isDragging"
+      tabindex="0"
+      aria-label="Credential image. When zoomed in, drag or use the arrow keys to pan."
+      (pointerdown)="startPan($event)"
+      (pointermove)="movePan($event)"
+      (pointerup)="endPan($event)"
+      (pointercancel)="endPan($event)"
+      (lostpointercapture)="endPan($event)">
+      <div class="certificate-image-stage" [style.width.%]="zoomLevel * 100" [style.height.%]="zoomLevel * 100">
+        <img [src]="certificateUrl" [alt]="certificateType + ' for ' + certificateTitle"
+          class="certificate-image" draggable="false" />
       </div>
     </div>
   </div>
