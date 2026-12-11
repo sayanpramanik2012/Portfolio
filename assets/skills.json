@@ -2,145 +2,169 @@
   {
     "name": "HTML",
     "icon": "fab fa-html5",
-    "details": "Semantic, accessible HTML5 for production UIs, including sticky headers, modals, and mobile-first layouts in SPA/front-end projects.",
-    "progress": "90"
+    "project": "Angular portfolio and NielsenIQ",
+    "details": "I used semantic sections, labeled forms, and clear button names in Angular interfaces, including the portfolio contact form.",
+    "approach": "I prefer a native button or link when it can provide the right keyboard behavior without extra code."
   },
   {
     "name": "CSS / SCSS",
     "icon": "fab fa-css3",
-    "details": "SCSS architecture, responsive grids, and component-level styling for Angular apps; emphasis on consistency, theming, and animations.",
-    "progress": "85"
+    "project": "MPortfolio and this portfolio",
+    "details": "I used SCSS tokens, responsive grids, and shared styles to keep dashboards and content readable across screen sizes.",
+    "approach": "I check dense tables and overlays separately because a layout that fits desktop can still cause horizontal scrolling on a phone."
   },
   {
     "name": "TypeScript",
     "icon": "fab fa-js",
-    "details": "Typed application architecture, interfaces, generics, and modular patterns across Angular SPAs and reusable services.",
-    "progress": "85"
+    "project": "MPortfolio",
+    "details": "I used TypeScript to structure Angular dashboard state, API responses, and transaction views.",
+    "approach": "I keep API data separate from view state so a change to a response does not force a rewrite of the dashboard."
   },
   {
     "name": "Angular",
     "icon": "fab fa-angular",
-    "details": "SPA development with components, services, routing, forms, and performance optimizations for real-time portfolio dashboards.",
-    "progress": "95"
+    "project": "Innoart and MPortfolio",
+    "details": "I delivered Angular applications at Innoart and built the Angular dashboard, filtering, and reporting views for MPortfolio.",
+    "approach": "When market data refreshes, I aim to preserve the user's selection, scroll position, and open views."
   },
   {
     "name": "RxJS",
     "icon": "fas fa-stream",
-    "details": "Reactive streams, subjects, and operators for live data updates, auto-refresh, and stateful UI flows.",
-    "progress": "70"
+    "project": "MPortfolio",
+    "details": "I used RxJS for frontend data loading and market refresh flows.",
+    "approach": "I keep refresh behavior separate from the table state so live updates do not interrupt the person using it."
   },
   {
     "name": "UI/UX Design",
     "icon": "fas fa-palette",
-    "details": "Usability-focused layouts, data tables with sort/filter, and clear interaction patterns for high-signal, low-friction interfaces.",
-    "progress": "75"
+    "project": "MPortfolio",
+    "details": "I designed dashboard and reporting flows around the tasks people need to finish, including finding and reviewing transactions.",
+    "approach": "I keep common actions visible and give supporting options space of their own."
   },
   {
     "name": "Responsive Design",
     "icon": "fas fa-mobile-alt",
-    "details": "Mobile-first breakpoints, fluid layouts, and touch-friendly components optimized for varying device sizes.",
-    "progress": "85"
+    "project": "This portfolio and MPortfolio",
+    "details": "I adapted project cards, navigation, and dashboard views for smaller screens and touch controls.",
+    "approach": "I check actual content at narrow widths, including long headings and dense data."
   },
   {
     "name": "REST APIs",
     "icon": "fas fa-plug",
-    "details": "Integration, error handling, and pagination; API contract collaboration and documentation with Swagger/OpenAPI.",
-    "progress": "82"
+    "project": "Innoart and MPortfolio",
+    "details": "I integrated Angular applications with REST APIs and documented contracts with backend teams using Swagger. I also built API integrations for MPortfolio.",
+    "approach": "An API can fail or return partial data, so I plan for error and empty states in the interface."
   },
   {
     "name": "Node.js",
     "icon": "fab fa-node-js",
-    "details": "Real-time backends and tooling; server–client messaging foundations used in multiplayer and integration tasks.",
-    "progress": "68"
+    "project": "MPortfolio and multiplayer networking",
+    "details": "I used Node.js and Express for MPortfolio's application API and Node.js with Socket.io for real-time game messages.",
+    "approach": "I keep persistent application data and transient messages on separate paths."
   },
   {
     "name": "Python",
     "icon": "fab fa-python",
-    "details": "Automation utilities, Discord bot features, and Selenium-driven browser workflows with structured logging.",
-    "progress": "80"
+    "project": "Atla and Buff Discord Music Bot",
+    "details": "I used Python to build the Gmail labeling worker for Atla and manage playback and queues in my Discord music bot.",
+    "approach": "I verify the result of an automated change so a successful request does not get mistaken for a successful outcome."
   },
   {
     "name": "Selenium",
     "icon": "fas fa-vial",
-    "details": "Web automation with robust selectors, waits, error handling, and configurable task runs for daily workflows.",
-    "progress": "70"
+    "project": "Browser workflow automation",
+    "details": "I used Selenium to automate repeated browser tasks with explicit waits and logging.",
+    "approach": "I prefer stable selectors and observable page states because fixed sleep times break when a page slows down."
   },
   {
     "name": "Discord API",
     "icon": "fab fa-discord",
-    "details": "Slash commands, queues, and event handling for music playback, moderation of states, and resilient operations.",
-    "progress": "75"
+    "project": "Atla and Buff Discord Music Bot",
+    "details": "I used Discord as an interface for Atla and built commands and playback controls for a separate music bot.",
+    "approach": "I keep command feedback concise so people can tell whether an action is queued, running, or finished."
   },
   {
     "name": "FFmpeg",
     "icon": "fas fa-music",
-    "details": "Stream handling and transcoding pipeline integration enabling stable, low-latency audio playback.",
-    "progress": "60"
+    "project": "Buff Discord Music Bot",
+    "details": "I integrated FFmpeg into the bot's audio pipeline to process streams for Discord playback.",
+    "approach": "Playback and transcoding can fail independently, so the bot needs to handle a failed stream without losing the queue."
   },
   {
     "name": "Docker",
     "icon": "fab fa-docker",
-    "details": "Containerized services for reproducible deployments, environment parity, and simplified operations.",
-    "progress": "95"
+    "project": "MPortfolio and my home infrastructure",
+    "details": "I used Docker to package and deploy services, including MPortfolio and self-hosted tools.",
+    "approach": "I separate persistent data from containers so a deployment can replace the application without replacing the data."
   },
   {
     "name": "Git & GitHub",
     "icon": "fab fa-github",
-    "details": "Branching strategies, PR reviews, issue tracking, and release workflows supporting collaborative delivery.",
-    "progress": "90"
+    "project": "Portfolio and public projects",
+    "details": "I use GitHub for source control and releases. GitHub Actions builds this Angular portfolio and publishes it to GitHub Pages.",
+    "approach": "I check the deployed version as well as the workflow result so a successful build is not the only evidence."
   },
   {
     "name": "Linux",
     "icon": "fab fa-linux",
-    "details": "Dev tooling, shell scripting, and service management for local and server environments.",
-    "progress": "90"
+    "project": "Raspberry Pi and Oracle services",
+    "details": "I manage Linux services and use systemd and logs to investigate runtime issues. The Atla Gmail worker uses on-demand activation.",
+    "approach": "I check the running process and its actual output before treating a service as recovered."
   },
   {
     "name": "MySQL",
     "icon": "fas fa-database",
-    "details": "Relational schema design, indexing, and query tuning for application data models.",
-    "progress": "75"
+    "project": "GTA V roleplay server",
+    "details": "I used MySQL to persist game data such as player inventory and the in-game economy.",
+    "approach": "I keep durable records separate from temporary game state so they survive a restart."
   },
   {
     "name": "MongoDB",
     "icon": "fas fa-database",
-    "details": "Document modeling and aggregation basics for flexible, schema-light use cases.",
-    "progress": "80"
+    "project": "Database prototypes",
+    "details": "I have used MongoDB for document modeling and aggregation in practice and prototypes.",
+    "approach": "I choose the document shape around how the application reads and updates it. I use a relational store when the data needs tighter relationships."
   },
   {
     "name": "WebSockets / Socket.io",
     "icon": "fas fa-bolt",
-    "details": "Real-time messaging and session flow for multiplayer and live-update features.",
-    "progress": "70"
+    "project": "Multiplayer browser game",
+    "details": "I used Socket.io to relay player input and synchronize game state between clients.",
+    "approach": "I keep the server responsible for shared game state so clients agree on the result."
   },
   {
     "name": "OAuth 2.0 & Google APIs",
     "icon": "fas fa-key",
-    "details": "Secure auth flows and Calendar integration for event management and scheduling.",
-    "progress": "70"
+    "project": "Calendar Event Manager",
+    "details": "I integrated Google Calendar through OAuth 2.0 to manage events across calendars.",
+    "approach": "I keep consent and calendar access scoped to the actions the tool needs."
   },
   {
     "name": "C#",
     "icon": "fas fa-code",
-    "details": "Server logic and gameplay systems for GTA V roleplay servers on RAGE Multiplayer.",
-    "progress": "50"
+    "project": "GTA V roleplay server",
+    "details": "I wrote C# server logic for gameplay systems on RAGE Multiplayer, including inventory and vehicle behavior.",
+    "approach": "I validate player actions before changing shared state."
   },
   {
     "name": "ServiceNow Platform",
     "icon": "fas fa-cloud",
-    "details": "Now Assist AI enablement, Service Portal configurations, and Teams-channel experiences for self-service.",
-    "progress": "70"
+    "project": "CubeSimple",
+    "details": "I worked on ServiceNow self-service for incidents and requests using Now Assist, Virtual Agent, and Flow Designer, with Teams and Service Portal entry points.",
+    "approach": "I design workflows around what the user can provide and what a fulfiller needs to resolve the request."
   },
   {
     "name": "Virtual Agent",
     "icon": "fas fa-comments",
-    "details": "Conversational design and topic flows to accelerate incident resolution and deflection.",
-    "progress": "75"
+    "project": "CubeSimple",
+    "details": "I designed Virtual Agent conversations that guide users through incident and request submission in Teams and the Service Portal.",
+    "approach": "I keep questions short and collect only the details the next step needs. Unclear requests need a handoff path."
   },
   {
     "name": "Flow Designer",
     "icon": "fas fa-project-diagram",
-    "details": "No-code/low-code automations orchestrating approvals, notifications, and ticket lifecycles.",
-    "progress": "75"
+    "project": "CubeSimple",
+    "details": "I built Flow Designer automations for ticket and request workflows, including routing and notifications.",
+    "approach": "I make the workflow state visible so someone can tell where a request stopped and what still needs review."
   }
 ]
