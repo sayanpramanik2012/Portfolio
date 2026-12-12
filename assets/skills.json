@@ -1,6 +1,7 @@
 [
   {
     "name": "HTML",
+    "area": "Frontend",
     "icon": "fab fa-html5",
     "project": "Angular portfolio and NielsenIQ",
     "details": "I used semantic sections, labeled forms, and clear button names in Angular interfaces, including the portfolio contact form.",
@@ -8,6 +9,7 @@
   },
   {
     "name": "CSS / SCSS",
+    "area": "Frontend",
     "icon": "fab fa-css3",
     "project": "MPortfolio and this portfolio",
     "details": "I used SCSS tokens, responsive grids, and shared styles to keep dashboards and content readable across screen sizes.",
@@ -15,6 +17,7 @@
   },
   {
     "name": "TypeScript",
+    "area": "Frontend",
     "icon": "fab fa-js",
     "project": "MPortfolio",
     "details": "I used TypeScript to structure Angular dashboard state, API responses, and transaction views.",
@@ -22,6 +25,7 @@
   },
   {
     "name": "Angular",
+    "area": "Frontend",
     "icon": "fab fa-angular",
     "project": "Innoart and MPortfolio",
     "details": "I delivered Angular applications at Innoart and built the Angular dashboard, filtering, and reporting views for MPortfolio.",
@@ -29,6 +33,7 @@
   },
   {
     "name": "RxJS",
+    "area": "Frontend",
     "icon": "fas fa-stream",
     "project": "MPortfolio",
     "details": "I used RxJS for frontend data loading and market refresh flows.",
@@ -36,6 +41,7 @@
   },
   {
     "name": "UI/UX Design",
+    "area": "Frontend",
     "icon": "fas fa-palette",
     "project": "MPortfolio",
     "details": "I designed dashboard and reporting flows around the tasks people need to finish, including finding and reviewing transactions.",
@@ -43,6 +49,7 @@
   },
   {
     "name": "Responsive Design",
+    "area": "Frontend",
     "icon": "fas fa-mobile-alt",
     "project": "This portfolio and MPortfolio",
     "details": "I adapted project cards, navigation, and dashboard views for smaller screens and touch controls.",
@@ -50,6 +57,7 @@
   },
   {
     "name": "REST APIs",
+    "area": "Backend & data",
     "icon": "fas fa-plug",
     "project": "Innoart and MPortfolio",
     "details": "I integrated Angular applications with REST APIs and documented contracts with backend teams using Swagger. I also built API integrations for MPortfolio.",
@@ -57,6 +65,7 @@
   },
   {
     "name": "Node.js",
+    "area": "Backend & data",
     "icon": "fab fa-node-js",
     "project": "MPortfolio and multiplayer networking",
     "details": "I used Node.js and Express for MPortfolio's application API and Node.js with Socket.io for real-time game messages.",
@@ -64,6 +73,7 @@
   },
   {
     "name": "Python",
+    "area": "Automation",
     "icon": "fab fa-python",
     "project": "Atla and Buff Discord Music Bot",
     "details": "I used Python to build the Gmail labeling worker for Atla and manage playback and queues in my Discord music bot.",
@@ -71,6 +81,7 @@
   },
   {
     "name": "Selenium",
+    "area": "Automation",
     "icon": "fas fa-vial",
     "project": "Browser workflow automation",
     "details": "I used Selenium to automate repeated browser tasks with explicit waits and logging.",
@@ -78,6 +89,7 @@
   },
   {
     "name": "Discord API",
+    "area": "Automation",
     "icon": "fab fa-discord",
     "project": "Atla and Buff Discord Music Bot",
     "details": "I used Discord as an interface for Atla and built commands and playback controls for a separate music bot.",
@@ -85,6 +97,7 @@
   },
   {
     "name": "FFmpeg",
+    "area": "Automation",
     "icon": "fas fa-music",
     "project": "Buff Discord Music Bot",
     "details": "I integrated FFmpeg into the bot's audio pipeline to process streams for Discord playback.",
@@ -92,6 +105,7 @@
   },
   {
     "name": "Docker",
+    "area": "DevOps",
     "icon": "fab fa-docker",
     "project": "MPortfolio and my home infrastructure",
     "details": "I used Docker to package and deploy services, including MPortfolio and self-hosted tools.",
@@ -99,6 +113,7 @@
   },
   {
     "name": "Git & GitHub",
+    "area": "DevOps",
     "icon": "fab fa-github",
     "project": "Portfolio and public projects",
     "details": "I use GitHub for source control and releases. GitHub Actions builds this Angular portfolio and publishes it to GitHub Pages.",
@@ -106,6 +121,7 @@
   },
   {
     "name": "Linux",
+    "area": "DevOps",
     "icon": "fab fa-linux",
     "project": "Raspberry Pi and Oracle services",
     "details": "I manage Linux services and use systemd and logs to investigate runtime issues. The Atla Gmail worker uses on-demand activation.",
@@ -113,6 +129,7 @@
   },
   {
     "name": "MySQL",
+    "area": "Backend & data",
     "icon": "fas fa-database",
     "project": "GTA V roleplay server",
     "details": "I used MySQL to persist game data such as player inventory and the in-game economy.",
@@ -120,6 +137,7 @@
   },
   {
     "name": "MongoDB",
+    "area": "Backend & data",
     "icon": "fas fa-database",
     "project": "Database prototypes",
     "details": "I have used MongoDB for document modeling and aggregation in practice and prototypes.",
@@ -127,6 +145,7 @@
   },
   {
     "name": "WebSockets / Socket.io",
+    "area": "Backend & data",
     "icon": "fas fa-bolt",
     "project": "Multiplayer browser game",
     "details": "I used Socket.io to relay player input and synchronize game state between clients.",
@@ -134,6 +153,7 @@
   },
   {
     "name": "OAuth 2.0 & Google APIs",
+    "area": "Backend & data",
     "icon": "fas fa-key",
     "project": "Calendar Event Manager",
     "details": "I integrated Google Calendar through OAuth 2.0 to manage events across calendars.",
@@ -141,6 +161,7 @@
   },
   {
     "name": "C#",
+    "area": "Backend & data",
     "icon": "fas fa-code",
     "project": "GTA V roleplay server",
     "details": "I wrote C# server logic for gameplay systems on RAGE Multiplayer, including inventory and vehicle behavior.",
@@ -148,13 +169,15 @@
   },
   {
     "name": "ServiceNow Platform",
+    "area": "ServiceNow",
     "icon": "fas fa-cloud",
     "project": "CubeSimple",
-    "details": "I worked on ServiceNow self-service for incidents and requests using Now Assist, Virtual Agent, and Flow Designer, with Teams and Service Portal entry points.",
-    "approach": "I design workflows around what the user can provide and what a fulfiller needs to resolve the request."
+    "details": "I used Now Assist, Virtual Agent and Flow Designer to help employees report issues and request services from Microsoft Teams or the Service Portal.",
+    "approach": "I start with the information the support team needs, then ask questions employees can answer without knowing how IT routes tickets."
   },
   {
     "name": "Virtual Agent",
+    "area": "ServiceNow",
     "icon": "fas fa-comments",
     "project": "CubeSimple",
     "details": "I designed Virtual Agent conversations that guide users through incident and request submission in Teams and the Service Portal.",
@@ -162,6 +185,7 @@
   },
   {
     "name": "Flow Designer",
+    "area": "ServiceNow",
     "icon": "fas fa-project-diagram",
     "project": "CubeSimple",
     "details": "I built Flow Designer automations for ticket and request workflows, including routing and notifications.",
