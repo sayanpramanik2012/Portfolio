@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+import { AfterViewInit, ElementRef, ViewChild, Component, Output, EventEmitter } from '@angular/core';
 import emailjs from '@emailjs/browser';
 
 @Component({
@@ -8,33 +8,50 @@ import emailjs from '@emailjs/browser';
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss',
 })
-export class ContactComponent {
+export class ContactComponent implements AfterViewInit {
   @Output() close = new EventEmitter<void>();
 
   name: string = '';
   email: string = '';
   message: string = '';
-  notsend: boolean = false;
-  notsendTechicalIssue: boolean = false;
-  notifisent: boolean = false;
-  isLoading: boolean = false;
+  @ViewChild('dialog') dialog!: ElementRef<HTMLDialogElement>;
+  sent = false;
+  isLoading = false;
+  closing = false;
+  error = '';
 
-  // onSubmit() {
-  //   // Handle form submission (e.g., send data to an API)
-  //   console.log('Form submitted:', {
-  //     name: this.name,
-  //     email: this.email,
-  //     message: this.message,
-  //   });
-  //   this.closePopup();
-  // }
+  ngAfterViewInit() {
+    this.dialog.nativeElement.showModal();
+  }
 
-  onSubmit() {
+  onBackdrop(event: MouseEvent) {
+    if (event.target === this.dialog.nativeElement && !this.message && !this.name && !this.email) {
+      this.closePopup();
+    }
+  }
+
+  async closePopup() {
+    if (this.closing) return;
+    this.closing = true;
+    const dialog = this.dialog.nativeElement;
+    dialog.classList.add('leaving');
+    await Promise.allSettled(dialog.getAnimations({ subtree: true }).map(animation => animation.finished));
+    dialog.close();
+    this.close.emit();
+  }
+
+  async onSubmit() {
+    if (this.isLoading || this.sent || this.closing) return;
+    if (!this.name.trim() || !this.email.trim() || !this.message.trim()) {
+      this.error = 'Please enter your name, email and message.';
+      return;
+    }
+    this.error = '';
     this.isLoading = true;
-    if (this.name !== '' && this.email !== '' && this.message !== '') {
-      const serviceID = 'service_4hj0lcs'; // Replace with your EmailJS service ID
-      const templateID = 'template_lhjotkf'; // Replace with your EmailJS template ID
-      const userID = '1Lu8_ljivTRipUC7P'; // Replace with your EmailJS user ID
+    try {
+      const serviceID = 'service_4hj0lcs';
+      const templateID = 'template_lhjotkf';
+      const userID = '1Lu8_ljivTRipUC7P';
 
       const templateParams = {
         from_name: this.name,
@@ -42,26 +59,13 @@ export class ContactComponent {
         message: this.message,
       };
 
-      emailjs
-        .send(serviceID, templateID, templateParams, userID)
-        .then((response) => {
-          console.log('Email sent successfully!', response);
-          this.notifisent = true;
-        })
-        .catch((error) => {
-          console.error('Error sending email:', error);
-          this.notsendTechicalIssue = true;
-        })
-        .finally(() => {
-          this.isLoading = false;
-        });
-    } else {
-      this.notsend = true;
+      await emailjs.send(serviceID, templateID, templateParams, userID);
+      this.sent = true;
+      this.dialog.nativeElement.querySelector<HTMLButtonElement>('.dismiss')?.focus();
+    } catch {
+      this.error = 'Your message didn’t send. Please try again.';
+    } finally {
       this.isLoading = false;
     }
-  }
-
-  closePopup() {
-    this.close.emit();
   }
 }

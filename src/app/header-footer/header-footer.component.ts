@@ -61,10 +61,14 @@ export class HeaderFooterComponent implements OnInit, AfterViewInit, OnDestroy {
   private onSpotlightMove = (event: PointerEvent): void => {
     if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return;
 
-    const card = event.target.closest<HTMLElement>('[data-spotlight]');
+    const card = event.target.closest<HTMLElement>('[data-spotlight], [data-motion]');
     if (!card) return;
 
     const bounds = card.getBoundingClientRect();
+    if (card.matches('[data-motion], .case-study-card, .capability-card')) {
+      card.style.setProperty('--mx', String((event.clientX - bounds.left) / bounds.width - .5));
+      card.style.setProperty('--my', String((event.clientY - bounds.top) / bounds.height - .5));
+    }
     card.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`);
     card.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`);
   };

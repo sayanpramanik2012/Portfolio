@@ -3,13 +3,10 @@
   <div class="header-container">
 
     <a href="#home" class="brand-logo" (click)="closeMenu()">
-      <div class="brand-monogram">SP</div>
+      <img class="portrait" src="assets/profile.png" alt="Sayan Pramanik">
       <div class="brand-meta">
         <span class="brand-name">Sayan Pramanik</span>
-        <span class="brand-status-line">
-          <span class="live-pulse-dot"></span>
-          <span>Full Stack &amp; ServiceNow AI</span>
-        </span>
+
       </div>
     </a>
 
@@ -20,8 +17,8 @@
             (click)="closeMenu()"
             [class.active]="activeTab === 'home' && !showContactPopup"
             [attr.aria-current]="activeTab === 'home' && !showContactPopup ? 'location' : null">
-            <span class="nav-num">01.</span>
-            <span>Cockpit</span>
+
+            <span>Home</span>
           </a>
         </li>
         <li>
@@ -29,7 +26,7 @@
             (click)="closeMenu()"
             [class.active]="activeTab === 'work' && !showContactPopup"
             [attr.aria-current]="activeTab === 'work' && !showContactPopup ? 'location' : null">
-            <span class="nav-num">02.</span>
+
             <span>Projects &amp; Experience</span>
           </a>
         </li>
@@ -38,7 +35,7 @@
             (click)="closeMenu()"
             [class.active]="activeTab === 'about' && !showContactPopup"
             [attr.aria-current]="activeTab === 'about' && !showContactPopup ? 'location' : null">
-            <span class="nav-num">03.</span>
+
             <span>Skills &amp; Education</span>
           </a>
         </li>
@@ -46,7 +43,7 @@
           <button type="button"
             (click)="closeMenu(); openContactPopup()"
             [class.active]="showContactPopup">
-            <span class="nav-num">04.</span>
+
             <span>Contact</span>
           </button>
         </li>
@@ -54,11 +51,6 @@
     </nav>
 
     <div class="header-actions">
-      <button class="header-btn-subtle" (click)="openContactPopup()" aria-label="Contact">
-        <span>Contact</span>
-        <i class="fas fa-arrow-up-right-from-square"></i>
-      </button>
-
       <button class="header-resume-btn" (click)="downloadResume()" title="Download Resume" aria-label="Resume">
         <i class="fas fa-file-lines"></i>
         <span class="resume-label">Resume</span>
@@ -73,7 +65,7 @@
       </button>
     </div>
 
-    <button class="hamburger" (click)="toggleMenu()" aria-label="Open Navigation Menu">
+    <button class="hamburger" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen" [attr.aria-label]="isMenuOpen ? 'Close menu' : 'Open menu'">
       <span class="hamburger-line"></span>
       <span class="hamburger-line"></span>
       <span class="hamburger-line"></span>
@@ -84,15 +76,15 @@
 
 <main #mainContent id="main-content">
   <section id="home" class="section">
-    <app-home (openContact)="openContactPopup()" (requestResume)="downloadResume()"></app-home>
+    <app-home (requestResume)="downloadResume()"></app-home>
   </section>
 
   <section id="work" class="section">
-    <app-work></app-work>
+    <app-work #work></app-work>
   </section>
 
   <section id="about" class="section">
-    <app-about></app-about>
+    <app-about (showCredential)="work.viewCertificate(null, $event)"></app-about>
   </section>
 </main>
 
@@ -100,21 +92,22 @@
 <section id="contact" class="cta-section">
   <div class="cta-container">
     <div class="cta-card">
+
       <div class="cta-eyebrow">
         <span class="eyebrow-bullet"></span>
         <span>GET IN TOUCH</span>
       </div>
-      <h2 class="cta-title">Let’s talk about your team.</h2>
+      <h2 class="cta-title">Let's talk about your team.</h2>
       <p class="cta-desc">
         I’m open to full stack engineering and ServiceNow AI roles, including remote opportunities.
       </p>
       <div class="cta-actions">
         <button class="btn-solid" (click)="openContactPopup()">
-          <i class="fas fa-envelope"></i>
+
           <span>Send a message</span>
         </button>
         <button class="btn-subtle" (click)="downloadResume()">
-          <i class="fas fa-download"></i>
+
           <span>Download Resume</span>
         </button>
       </div>
@@ -154,7 +147,7 @@
           <li><a href="#home">Home</a></li>
           <li><a href="#work">Work</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#contact" (click)="openContactPopup()">Contact</a></li>
+          <li><button type="button" (click)="openContactPopup()">Contact</button></li>
         </ul>
       </div>
 

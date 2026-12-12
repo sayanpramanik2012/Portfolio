@@ -3,7 +3,7 @@
     "title": "AI Transformation Lead",
     "company": "CubeSimple",
     "duration": "Oct 2026 – Present",
-    "description": "Lead AI transformation work on the ServiceNow platform, with a focus on enterprise assistants, workflow automation, and self-service.",
+    "description": "I lead ServiceNow AI projects for employee self-service, including enterprise assistants and workflow automation.",
     "hasCertificate": true,
     "certificateLink": "ServiceNowCIS.jpeg",
     "skills": [
@@ -12,26 +12,28 @@
       "AI Workflow Automation"
     ],
     "current": true,
-    "certificateType": "ServiceNow Certification"
+    "certificateIssuer": "ServiceNow",
+    "certificateType": "Certified System Administrator",
+    "issued": "October 2025"
   },
   {
     "title": "ServiceNow Developer",
     "company": "CubeSimple",
     "duration": "Apr 2026 – Oct 2026",
-    "description": "Implemented Now Assist AI to streamline incident and request submission. Designed and deployed Virtual Agent conversations and Flow Designer automations to accelerate ticket resolution across Microsoft Teams and the Service Portal, improving self-service adoption and user experience.",
+    "description": "I built incident and request flows for Microsoft Teams and the Service Portal using Now Assist, Virtual Agent and Flow Designer.",
     "hasCertificate": false,
     "certificateLink": "",
     "skills": [
-      "JavaScript",
-      "NowAgent",
-      "Scripting"
+      "Now Assist",
+      "Virtual Agent",
+      "Flow Designer"
     ]
   },
   {
     "title": "ServiceNow Analyst",
     "company": "CubeSimple",
     "duration": "Sep 2025 – Apr 2026",
-    "description": "Worked on enterprise ServiceNow workflows and operational support.",
+    "description": "I analyzed ServiceNow workflows and supported day-to-day IT service operations.",
     "hasCertificate": false,
     "certificateLink": "",
     "skills": [
@@ -44,7 +46,7 @@
     "title": "Software Engineer",
     "company": "Innoart Technologies",
     "duration": "Sep 2024 – Jun 2025",
-    "description": "Delivered two end-to-end Angular applications, integrating RESTful APIs to provide performant and consistent user experiences. Collaborated with backend teams to define and document API contracts in Swagger/OpenAPI, ensuring reliable, testable, and maintainable client–server communication.",
+    "description": "I delivered two Angular applications and worked with backend engineers to define REST API contracts in Swagger and OpenAPI.",
     "hasCertificate": false,
     "certificateLink": "",
     "skills": [
@@ -58,7 +60,7 @@
     "title": "Associate Software Engineer",
     "company": "Innoart Technologies",
     "duration": "Aug 2023 – Sep 2024",
-    "description": "Built and maintained Angular features and integrated REST APIs for enterprise applications.",
+    "description": "I built and maintained Angular features and connected them to REST APIs.",
     "hasCertificate": false,
     "certificateLink": "",
     "skills": [
@@ -72,9 +74,10 @@
     "title": "Frontend Developer (Internship)",
     "company": "NielsenIQ (NIQ)",
     "duration": "Feb 2023 – May 2023",
-    "description": "Developed responsive Angular components using TypeScript, HTML, and SCSS, contributing to UI quality and maintainability. Supported debugging, refactoring, and styling efforts to align with design guidelines and improve usability.",
+    "description": "I built responsive Angular components and fixed layout and styling issues across screen sizes.",
     "hasCertificate": true,
     "certificateLink": "NIQ-Letter.jpg",
+    "certificateType": "Internship letter",
     "skills": [
       "TypeScript",
       "HTML",

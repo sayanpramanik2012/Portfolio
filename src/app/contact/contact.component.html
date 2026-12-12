@@ -1,82 +1,35 @@
-<div class="contact-popup">
-  <div class="popup-content">
-    <button class="close-btn" (click)="closePopup()" title="Close">
-      <i class="fas fa-times"></i>
-    </button>
-
-    <h2>Get In Touch</h2>
-
-    <form (ngSubmit)="onSubmit()">
-      <div class="form-group">
-        <label for="contact-name">Name</label>
-        <input
-          type="text"
-          id="contact-name"
-          [(ngModel)]="name"
-          name="name"
-          placeholder="Your full name"
-          required />
+<dialog #dialog aria-labelledby="contact-title" (cancel)="$event.preventDefault(); closePopup()"
+  (click)="onBackdrop($event)">
+  <div class="letter">
+    <div class="recipient">
+      <img src="assets/profile.png" alt="" width="44" height="44">
+      <div>Sayan Pramanik<small>Chennai, India</small></div>
+      <button type="button" class="dismiss" autofocus (click)="closePopup()" aria-label="Close contact form">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <h2 id="contact-title">{{ sent ? 'Message sent' : 'Get in touch' }}<span>.</span></h2>
+    <form *ngIf="!sent" ngNativeValidate (ngSubmit)="onSubmit()" [attr.aria-busy]="isLoading">
+      <div class="address">
+        <label>Name
+          <input id="contact-name" name="name" autocomplete="name" placeholder="Your name" [(ngModel)]="name" required [readOnly]="isLoading">
+        </label>
+        <label>Email
+          <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" [(ngModel)]="email" required [readOnly]="isLoading">
+        </label>
       </div>
-
-      <div class="form-group">
-        <label for="contact-email">Email</label>
-        <input
-          type="email"
-          id="contact-email"
-          [(ngModel)]="email"
-          name="email"
-          placeholder="your@email.com"
-          required />
-      </div>
-
-      <div class="form-group">
-        <label for="contact-message">Message</label>
-        <textarea
-          id="contact-message"
-          [(ngModel)]="message"
-          name="message"
-          placeholder="Tell me about your project or opportunity..."
-          required></textarea>
-      </div>
-
-      <button type="submit" class="submit-btn">Send Message</button>
+      <label>Message
+        <textarea id="contact-message" name="message" rows="4" placeholder="Tell me about the role or project." [(ngModel)]="message" required [readOnly]="isLoading"></textarea>
+      </label>
+      <p *ngIf="error" role="alert">{{ error }}</p>
+      <button class="send" type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Sending…' : 'Send message' }}
+        <svg *ngIf="!isLoading" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
     </form>
+    <div *ngIf="sent" role="status">
+      <p>Thanks for reaching out. I’ll reply by email.</p>
+      <button class="send" type="button" (click)="closePopup()">Done</button>
+    </div>
   </div>
-</div>
-
-<!-- Loading Overlay -->
-<div class="loading-overlay" *ngIf="isLoading">
-  <div class="spinner">
-    <div class="orbit"></div>
-    <div class="core"></div>
-  </div>
-  <div class="processing-text">Sending your message...</div>
-</div>
-
-<!-- Notifications -->
-<div class="notification-popup" *ngIf="notsend">
-  <div class="popup-content warning">
-    <i class="fas fa-exclamation-circle"></i>
-    <h3>Fields Required</h3>
-    <p>Please fill in all required fields before sending.</p>
-    <button (click)="notsend = false">Got it</button>
-  </div>
-</div>
-
-<div class="notification-popup" *ngIf="notsendTechicalIssue">
-  <div class="popup-content error">
-    <i class="fas fa-times-circle"></i>
-    <h3>Something went wrong</h3>
-    <p>A technical issue occurred while sending. Please try again later.</p>
-    <button (click)="notsendTechicalIssue = false">Close</button>
-  </div>
-</div>
-
-<div class="notification-popup" *ngIf="notifisent">
-  <div class="popup-content success">
-    <i class="fas fa-check-circle"></i>
-    <h3>Message Sent!</h3>
-    <p>Thanks for reaching out. I'll get back to you as soon as possible.</p>
-    <button (click)="notifisent = false">Close</button>
-  </div>
-</div>
+</dialog>

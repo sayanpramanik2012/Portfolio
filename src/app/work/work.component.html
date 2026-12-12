@@ -1,433 +1,79 @@
-<!-- ============================================================
-     SELECTED WORK (Architectural Case Studies & Systems)
-     ============================================================ -->
 <section class="work-section section-reveal">
   <div class="work-container">
-    <div class="work-section-header">
-      <div class="work-eyebrow">
-        <span class="eyebrow-bullet"></span>
-        <span>SELECTED WORK</span>
+    <section class="gallery" (keydown)="galleryKey($event)" [class.slide-back]="slideBack"
+      aria-label="Selected products" aria-roledescription="carousel">
+      <div class="gallery-heading">
+        <h2 tabindex="-1">Selected work</h2>
+        <div class="gallery-nav">
+          <span>0{{featuredIndex + 1}} / 04</span>
+          <button type="button" aria-label="Previous project" (click)="selectProject(featuredIndex - 1)">←</button>
+          <button type="button" aria-label="Next project" (click)="selectProject(featuredIndex + 1)">→</button>
+        </div>
       </div>
-      <h2 class="work-title">Featured Projects</h2>
-      <p class="work-subtitle">
-        A selection of products I built and the engineering decisions behind them.
-      </p>
-    </div>
-
-    <!-- Flagship Case Studies List -->
-    <div class="case-studies-list">
-
-      <!-- ============================================================
-           CASE STUDY 01: MPortfolio (Production Stock Portfolio Platform)
-           ============================================================ -->
-      <article class="case-study-card" data-spotlight>
-        <!-- Visual Architecture Mock: Real App Screenshots & Toggle -->
-        <div class="case-mock-col">
-          <div class="mock-window mportfolio-window">
-            <div class="mock-header">
-              <span class="mock-dot red"></span>
-              <span class="mock-dot yellow"></span>
-              <span class="mock-dot green"></span>
-              <span class="mock-title">mportfolio.sayanpk.in // angular-core</span>
-              <div class="mportfolio-view-switch">
-                <button
-                  class="view-pill"
-                  [class.active]="activeMportfolioView === 'dashboard'"
-                  (click)="activeMportfolioView = 'dashboard'">
-                  Dashboard
-                </button>
-                <button
-                  class="view-pill"
-                  [class.active]="activeMportfolioView === 'reports'"
-                  (click)="activeMportfolioView = 'reports'">
-                  Analytics
-                </button>
-              </div>
-            </div>
-
-            <!-- Screenshot Display with View Switcher -->
-            <div class="mock-preview-viewport">
-              <img
-                *ngIf="activeMportfolioView === 'dashboard'"
-                src="assets/mportfolio-dashboard.png"
-                alt="MPortfolio - Stock Portfolio Dashboard Overview"
-                class="mportfolio-img fade-in"
-                loading="lazy"
-              />
-              <img
-                *ngIf="activeMportfolioView === 'reports'"
-                src="assets/mportfolio-reports.png"
-                alt="MPortfolio - Holdings Performance and Transaction Journal"
-                class="mportfolio-img fade-in"
-                loading="lazy"
-              />
-
-              <!-- Floating Live Telemetry Badge -->
-              <div class="viewport-telemetry-badge">
-                <span class="pulse-mini"></span>
-                <span>Product screenshot</span>
-              </div>
-            </div>
-
-            <div class="mock-footer-row">
-              <span><i class="fas fa-chart-line"></i> Sensex, Nifty &amp; Stock Feeds</span>
-              <span><i class="fas fa-calculator"></i> Real-time P&amp;L Balancing</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Case Study Content -->
-        <div class="case-info-col">
-          <div class="case-tag-row">
-            <span class="case-num">01</span>
-            <span class="case-divider"></span>
-            <span class="case-cat">FINTECH · WEBSOCKET MARKET DATA · ANGULAR</span>
-          </div>
-
-          <h3 class="case-heading">MPortfolio — Real-Time Stock Analytics &amp; Journal</h3>
-
-          <p class="case-summary">MPortfolio is a stock portfolio tracker for Indian investors. I built the Angular dashboard, holdings and transaction views, and reporting tools.</p>
-          <ul class="case-highlights">
-            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Track holdings, transactions, and realized and unrealized gains.</li>
-            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Review portfolio activity through searchable tables and reports.</li>
-          </ul>
-
-          <div class="case-tech-pills">
-            <span>Angular</span>
-            <span>TypeScript</span>
-            <span>RxJS</span>
-            <span>SCSS</span>
-            <span>REST APIs</span>
-            <span>State Management</span>
-            <span>Financial Modeling</span>
-          </div>
-
-          <div class="case-actions">
-            <a href="https://mportfolio.sayanpk.in/" target="_blank" rel="noopener noreferrer" class="case-primary-link">
-              <span>Open MPortfolio</span>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- ============================================================
-           CASE STUDY 02: NowLayer (Windows Native Media & PiP Overlay)
-           ============================================================ -->
-      <article class="case-study-card" data-spotlight>
-        <!-- Visual Architecture Mock: Windows Overlay Simulation -->
-        <div class="case-mock-col">
-          <div class="mock-window nowlayer-window">
-            <div class="mock-header">
-              <span class="mock-dot red"></span>
-              <span class="mock-dot yellow"></span>
-              <span class="mock-dot green"></span>
-              <span class="mock-title">nowlayer.exe // windows-desktop-overlay</span>
-              <span class="mock-pill active"><i class="fab fa-windows"></i> CLICK-THROUGH SAFE</span>
-            </div>
-            <div class="mock-body nowlayer-body">
-              <!-- Game Background Simulator -->
-              <div class="game-sim-backdrop">
-                <span class="game-tag"><i class="fas fa-gamepad"></i> Borderless Game / Fullscreen App Running</span>
-
-                <!-- Floating NowLayer Widget -->
-                <div class="nowlayer-widget">
-                  <div class="nl-top">
-                    <div class="nl-album-art">
-                      <i class="fas fa-music"></i>
-                    </div>
-                    <div class="nl-track-info">
-                      <span class="nl-song">Midnight City (Resonance Edit)</span>
-                      <span class="nl-artist">M83 · Spotify Media Session</span>
-                    </div>
-                    <div class="nl-lock-badge" title="Input click-through enabled">
-                      <i class="fas fa-lock"></i>
-                    </div>
-                  </div>
-
-                  <!-- Progress Bar -->
-                  <div class="nl-scrubber">
-                    <div class="nl-progress" style="width: 64%;"></div>
-                  </div>
-
-                  <!-- Controls -->
-                  <div class="nl-controls">
-                    <button class="nl-btn"><i class="fas fa-backward-step"></i></button>
-                    <button class="nl-btn play"><i class="fas fa-pause"></i></button>
-                    <button class="nl-btn"><i class="fas fa-forward-step"></i></button>
-                    <span class="nl-pip-pill"><i class="fas fa-tv"></i> 16:9 PiP Ready</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Telemetry footer -->
-              <div class="mock-footer-row">
-                <span><i class="fas fa-shield-halved"></i> 0 Input Blocking in Game</span>
-                <span><i class="fas fa-bolt"></i> Win32 Native API Loop</span>
+      <div class="project-picker" role="group" aria-label="Choose a product">
+        <button *ngFor="let product of products; index as i" type="button" [attr.aria-pressed]="i === featuredIndex"
+          (click)="selectProject(i)">{{product.name}}</button>
+      </div>
+      <div class="project-spread">
+        <div class="deck-column">
+          <div #deck class="portfolio-deck" [class.is-dragging]="deckDrag !== null"
+            role="group" tabindex="0" aria-label="Project previews. Drag sideways or use left and right arrow keys."
+            (pointerdown)="grab($event)" (pointermove)="move($event)" (pointerup)="release($event)"
+            (pointercancel)="cancel($event)" (lostpointercapture)="cancel($event)">
+            <div *ngFor="let product of products; index as i" class="project-sheet"
+              [style.background]="product.color" [attr.data-depth]="depth(i)" [attr.aria-hidden]="i !== featuredIndex">
+              <div class="sheet-caption"><strong>{{ product.name }}</strong><span>0{{ i + 1 }} / 04</span></div>
+              <div class="sheet-image">
+                <img *ngFor="let file of product.screens; index as j" [src]="'assets/' + file"
+                  [class.visible]="views[i] === j" [attr.aria-hidden]="views[i] !== j"
+                  [alt]="product.name + ' ' + product.labels[j]" draggable="false">
               </div>
             </div>
           </div>
-        </div>
-
-        <!-- Case Study Content -->
-        <div class="case-info-col">
-          <div class="case-tag-row">
-            <span class="case-num">02</span>
-            <span class="case-divider"></span>
-            <span class="case-cat">SYSTEMS ENGINEERING · WINDOWS OS · MEDIA ARCHITECTURE</span>
-          </div>
-
-          <h3 class="case-heading">NowLayer — Windows Media &amp; Performance Overlay</h3>
-
-          <p class="case-summary">NowLayer adds music controls, picture-in-picture video, and system monitoring over borderless Windows games.</p>
-          <ul class="case-highlights">
-            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Lock widgets so mouse input reaches the game.</li>
-            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Show supported performance metrics, clocks, timers, and alarms.</li>
-          </ul>
-
-          <div class="case-tech-pills">
-            <span>Windows OS</span>
-            <span>Media Session API</span>
-            <span>Desktop Utility</span>
-            <span>Picture-in-Picture</span>
-            <span>Input Passthrough</span>
-            <span>Systems UI</span>
-          </div>
-
-          <div class="case-actions">
-            <a href="https://sayanpramanik2012.github.io/NowLayer/" target="_blank" rel="noopener noreferrer" class="case-primary-link">
-              <span>Product Website</span>
-            </a>
-            <a href="https://github.com/sayanpramanik2012/NowLayer/releases/latest" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
-              <span>Download for Windows</span>
-            </a>
-            <a href="https://github.com/sayanpramanik2012/NowLayer" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
-              <span>GitHub</span>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- ============================================================
-           CASE STUDY 03: FormatLens (Technical JSON & Log Side-Panel)
-           ============================================================ -->
-      <article class="case-study-card" data-spotlight>
-        <!-- Visual Architecture Mock: Split Raw vs FormatLens Inspector -->
-        <div class="case-mock-col">
-          <div class="mock-window formatlens-window">
-            <div class="mock-header">
-              <span class="mock-dot red"></span>
-              <span class="mock-dot yellow"></span>
-              <span class="mock-dot green"></span>
-              <span class="mock-title">formatlens // side-panel-api</span>
-              <span class="mock-pill active"><i class="fas fa-shield"></i> LOCAL ONLY</span>
+          <div class="view-controls">
+            <div class="screen-buttons" role="group" aria-label="Choose a product view">
+              <button *ngFor="let label of products[featuredIndex].labels; index as j" type="button"
+                (click)="views[featuredIndex] = j" [attr.aria-pressed]="views[featuredIndex] === j">{{label}}</button>
             </div>
-            <div class="mock-body formatlens-body">
-              <div class="split-inspector">
-                <!-- Left: Minified Raw Webpage Text -->
-                <div class="inspector-side unformatted">
-                  <span class="side-lbl">RAW ON WEBPAGE</span>
-                  <code class="raw-snippet">
-                    {{"{"}}"status":200,"user":{{"{"}}"id":942,"role":"admin","token":"x89f_2a"{{"}"}},"metrics":[{{"{"}}"cpu":42{{"}"}},{{"{"}}"mem":88{{"}"}}]{{"}"}}
-                  </code>
-                </div>
-
-                <div class="inspector-divider">
-                  <i class="fas fa-arrow-right"></i>
-                </div>
-
-                <!-- Right: Clean FormatLens Tree Panel -->
-                <div class="inspector-side tree-view">
-                  <div class="tree-header">
-                    <span class="side-lbl">FORMATLENS SIDE PANEL</span>
-                    <span class="tree-tools"><i class="fas fa-copy"></i> <i class="fas fa-magnifying-glass"></i></span>
-                  </div>
-                  <div class="tree-node">
-                    <span class="tree-key">▼ root:</span> <span class="tree-type">Object (3 keys)</span>
-                  </div>
-                  <div class="tree-node indent">
-                    <span class="tree-key">status:</span> <span class="tree-num">200</span>
-                  </div>
-                  <div class="tree-node indent">
-                    <span class="tree-key">▼ user:</span> <span class="tree-type">{{"{"}} id, role, token {{"}"}}</span>
-                  </div>
-                  <div class="tree-node indent-2">
-                    <span class="tree-key">role:</span> <span class="tree-str">"admin"</span>
-                  </div>
-                  <div class="tree-node indent">
-                    <span class="tree-key">▶ metrics:</span> <span class="tree-arr">Array(2)</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Telemetry footer -->
-              <div class="mock-footer-row">
-                <span><i class="fas fa-lock"></i> 100% On-Device · Zero Telemetry</span>
-                <span><i class="fas fa-bolt"></i> Instant AST Parsing</span>
-              </div>
+            <small>Drag to browse</small>
+          </div>
+        </div>
+        <div class="product-notes" aria-live="polite">
+          <div *ngFor="let product of products; index as i" class="product-copy case-info-col"
+            [class.current]="i === featuredIndex" [attr.inert]="i === featuredIndex ? null : ''">
+            <p>{{product.kind}}</p>
+            <h3 class="case-heading">{{product.title}}</h3>
+            <p>{{product.detail}}</p>
+            <small>{{product.tools}}</small>
+            <div class="case-actions">
+              <a *ngFor="let link of product.links" [href]="link.url" target="_blank" rel="noopener noreferrer"
+                class="case-primary-link">{{link.label}}</a>
             </div>
           </div>
         </div>
-
-        <!-- Case Study Content -->
-        <div class="case-info-col">
-          <div class="case-tag-row">
-            <span class="case-num">03</span>
-            <span class="case-divider"></span>
-            <span class="case-cat">DEVELOPER TOOLING · BROWSER EXTENSION · AST PARSER</span>
-          </div>
-
-          <h3 class="case-heading">FormatLens — Readable JSON Beside Any Webpage</h3>
-
-          <p class="case-summary">FormatLens lets developers inspect JSON, API payloads, and logs in a browser side panel.</p>
-          <ul class="case-highlights">
-            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Switch between tree, formatted, and raw views.</li>
-            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Search and copy values or paths. Parsing happens on the device.</li>
-          </ul>
-
-          <div class="case-tech-pills">
-            <span>Browser Extension</span>
-            <span>Manifest V3</span>
-            <span>Side Panel API</span>
-            <span>JSON AST</span>
-            <span>Edge / Chrome APIs</span>
-            <span>JavaScript</span>
-          </div>
-
-          <div class="case-actions">
-            <a href="https://sayanpramanik2012.github.io/FormatLens-Extension/" target="_blank" rel="noopener noreferrer" class="case-primary-link">
-              <span>Product Website</span>
-            </a>
-            <a href="https://chromewebstore.google.com/detail/formatlens/lokmbeeieeeipfhhebihonlhoaimnplo" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
-              <span>Chrome Web Store</span>
-            </a>
-            <a href="https://microsoftedge.microsoft.com/addons/detail/formatlens/bcmmmlkjhidiajameihckggdpbkigfci" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
-              <span>Edge Add-ons</span>
-            </a>
-            <a href="https://github.com/sayanpramanik2012/FormatLens-Extension" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
-              <span>GitHub</span>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- ============================================================
-           CASE STUDY 04: Transcript Capture for Teams (Local-First Extension)
-           ============================================================ -->
-      <article class="case-study-card" data-spotlight>
-        <!-- Visual Architecture Mock: Meeting Transcript Extraction Pipeline -->
-        <div class="case-mock-col">
-          <div class="mock-window teams-window">
-            <div class="mock-header">
-              <span class="mock-dot red"></span>
-              <span class="mock-dot yellow"></span>
-              <span class="mock-dot green"></span>
-              <span class="mock-title">teams-transcript // edge-extension</span>
-              <span class="mock-pill active"><i class="fab fa-microsoft"></i> TEAMS COMPATIBLE</span>
-            </div>
-            <div class="mock-body teams-body">
-              <div class="teams-pipeline-mock">
-                <!-- Virtual Meeting Feed -->
-                <div class="meeting-strip">
-                  <div class="meeting-badge"><i class="fas fa-users"></i> Sprint Review &amp; Architecture Sync</div>
-                  <span class="rec-dot"><span class="pulse-mini"></span> CAPTURING</span>
-                </div>
-
-                <!-- Extracted rows stream -->
-                <div class="transcript-rows">
-                  <div class="t-row">
-                    <span class="t-speaker">Alex M.</span>
-                    <span class="t-time">10:02 AM</span>
-                    <p class="t-text">"The pipeline reduced API response times down to under 120ms."</p>
-                  </div>
-                  <div class="t-row">
-                    <span class="t-speaker">Sayan P.</span>
-                    <span class="t-time">10:03 AM</span>
-                    <p class="t-text">"All telemetry is verified locally on-device without cloud routing."</p>
-                  </div>
-                  <div class="t-export-row">
-                    <span class="t-status"><i class="fas fa-check-circle"></i> 142/142 Rows Captured</span>
-                    <button class="t-dl-btn"><i class="fas fa-download"></i> Save as .TXT</button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Telemetry footer -->
-              <div class="mock-footer-row">
-                <span><i class="fas fa-user-shield"></i> 0 Cloud Storage</span>
-                <span><i class="fas fa-file-lines"></i> Clean Timestamped Text</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Case Study Content -->
-        <div class="case-info-col">
-          <div class="case-tag-row">
-            <span class="case-num">04</span>
-            <span class="case-divider"></span>
-            <span class="case-cat">PRIVACY FIRST · BROWSER EXTENSION · DOM AUTOMATION</span>
-          </div>
-
-          <h3 class="case-heading">Transcript Capture for Microsoft Teams</h3>
-
-          <p class="case-summary">Transcript Capture saves Microsoft Teams meeting transcripts as plain text with speaker names and timestamps.</p>
-          <ul class="case-highlights">
-            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Scroll through the transcript and check for missing rows before export.</li>
-            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Process the transcript locally in the browser.</li>
-          </ul>
-
-          <div class="case-tech-pills">
-            <span>Microsoft Teams</span>
-            <span>Browser Extension</span>
-            <span>DOM MutationObserver</span>
-            <span>Local-First</span>
-            <span>Privacy by Design</span>
-            <span>JavaScript</span>
-          </div>
-
-          <div class="case-actions">
-            <a href="https://sayanpramanik2012.github.io/Microsoft-Meeting-Transcript-Downloader/" target="_blank" rel="noopener noreferrer" class="case-primary-link">
-              <span>Product Website</span>
-            </a>
-            <a href="https://chromewebstore.google.com/detail/transcript-capture-for-te/jpjedogfaicjaabihkcpnghemkcbnlmm" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
-              <span>Chrome Web Store</span>
-            </a>
-            <a href="https://microsoftedge.microsoft.com/addons/detail/transcript-capture-for-te/ikpbmcpfaahlnofnmmjhcbafefngefka" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
-              <span>Edge Add-ons</span>
-            </a>
-            <a href="https://github.com/sayanpramanik2012/Microsoft-Meeting-Transcript-Downloader" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
-              <span>GitHub</span>
-            </a>
-          </div>
-        </div>
-      </article>
-
-    </div>
+      </div>
+    </section>
 
     <section class="agent-tooling" aria-labelledby="agent-tooling-title">
       <div class="work-section-header">
-        <div class="work-eyebrow">
-          <span class="eyebrow-bullet"></span>
-          <span>PERSONAL ENGINEERING PROJECT</span>
-        </div>
-        <h3 id="agent-tooling-title" class="catalog-title">Atla &amp; AI agent tooling</h3>
-        <p class="work-subtitle">Atla brings together the agent I run, the integrations I build, and the procedures I write. It helps me automate repeat work and recover the context behind past decisions.</p>
+        <h3 id="agent-tooling-title" class="catalog-title">Atla, my AI assistant</h3>
+        <p class="work-subtitle">I run Hermes on a Raspberry Pi and talk to it through Discord. I named it Atla. Here’s how I use it in my own work.</p>
       </div>
       <div class="agent-tooling-grid">
-        <article data-spotlight class="system-archive-card">
-          <i class="fas fa-server" aria-hidden="true"></i>
-          <h4 class="archive-card-title">Self-hosted Hermes Agent</h4>
-          <p class="archive-card-desc">I run Hermes on a Raspberry Pi and use Discord to give it tasks. Basic Memory and MCP let connected AI tools retrieve the same project notes.</p>
+        <article class="agent-item">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5z M9 8h6 M9 12h6 M9 16h3"/></svg>
+          <h4 class="archive-card-title">Shared project notes</h4>
+          <p class="archive-card-desc">I connected Atla to Basic Memory through MCP so it can pick up where I left off with another AI tool.</p>
         </article>
-        <article data-spotlight class="system-archive-card">
-          <i class="fas fa-plug" aria-hidden="true"></i>
-          <h4 class="archive-card-title">Gmail automation plugin</h4>
-          <p class="archive-card-desc">I built a Hermes plugin that applies Gmail labels under a written policy and verifies every change. Its worker starts on demand.</p>
+        <article class="agent-item">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>
+          <h4 class="archive-card-title">Gmail plugin</h4>
+          <p class="archive-card-desc">I wrote a plugin that sorts incoming mail using my rules, then checks that Gmail applied the right labels.</p>
         </article>
-        <article data-spotlight class="system-archive-card">
-          <i class="fas fa-list-check" aria-hidden="true"></i>
+        <article class="agent-item">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l2 2 4-5 M12 6h9 M3 16l2 2 4-5 M12 16h9"/></svg>
           <h4 class="archive-card-title">Custom agent skills</h4>
-          <p class="archive-card-desc">I wrote skills for research briefs, inbox classification, and engineering handoffs. Each one specifies what to read, what to do, and how to verify the result.</p>
+          <p class="archive-card-desc">I built reusable skills for research briefs and engineering handoffs. Each one tells Atla which notes to read and what to check.</p>
         </article>
       </div>
     </section>
@@ -435,213 +81,64 @@
     <!-- ============================================================
          TECHNICAL SYSTEMS & UTILITIES CATALOG (Secondary Projects Archive)
          ============================================================ -->
-    <div class="systems-catalog-section section-reveal">
-      <div class="catalog-section-header">
-        <div class="catalog-eyebrow">
-          <span class="catalog-bullet"></span>
-          <span>SYSTEMS &amp; UTILITIES ARCHIVE · {{ secondaryProjects.length }} BUILDS SHOWN</span>
+    <details class="more-work">
+      <summary>
+        <span class="show-label">Show more projects</span><span class="hide-label">Hide projects</span>
+        <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+      </summary>
+      <article class="extra-project" *ngFor="let project of secondaryProjects">
+        <div>
+          <small>{{ project.duration }}</small>
+          <h4>{{ project.title }}</h4>
         </div>
-        <div class="catalog-title-row">
-          <div class="catalog-text-col">
-            <h3 class="catalog-title">More Engineered Systems &amp; Utilities</h3>
-            <p class="catalog-subtitle">
-              Specialized automation daemons, browser RPA utilities, multiplayer networking architectures, and desktop tools built across diverse runtime environments.
-            </p>
-          </div>
-
-          <!-- Category Filter Bar -->
-          <div class="catalog-filter-bar">
-            <button
-              type="button"
-              *ngFor="let cat of projectCategories"
-              class="catalog-filter-btn"
-              [class.active]="activeProjectCategory === cat.id"
-              (click)="setProjectCategory(cat.id)">
-              <i [class]="cat.icon"></i>
-              <span class="filter-label">{{ cat.label }}</span>
-              <span class="filter-count">{{ getProjectCount(cat.id) }}</span>
-            </button>
-          </div>
+        <div>
+          <p>{{ project.description }}</p>
+          <small>{{ project.skills.join(' / ') }}</small>
+          <p *ngIf="project.achievement">{{ project.achievement }}</p>
         </div>
-      </div>
-
-      <!-- Catalog Bento Grid -->
-      <div class="catalog-grid">
-        <article
-          *ngFor="let project of secondaryProjects; let i = index"
-          data-spotlight class="system-archive-card project-card"
-          [style.animationDelay]="(i * 0.07) + 's'"
-          (click)="handleProjectClick(project)">
-
-          <!-- Top Meta Bar -->
-          <div class="archive-card-top">
-            <div class="archive-icon-box" [attr.data-cat]="project.category">
-              <i [class]="project.icon || 'fas fa-code'"></i>
-            </div>
-            <div class="archive-system-meta">
-              <span class="archive-system-type">{{ project.systemType || 'Standalone System' }}</span>
-              <span class="archive-duration">
-                <i class="far fa-calendar-alt"></i> {{ project.duration }}
-              </span>
-            </div>
-            <div class="archive-top-actions">
-              <button
-                type="button"
-                *ngIf="project.hasCertificate"
-                class="archive-cert-pill"
-                (click)="viewCertificate($event, project)"
-                title="View Verified Project Certificate">
-                <i class="fas fa-award"></i>
-                <span>Certificate</span>
-              </button>
-              <a
-                *ngIf="project.link"
-                [href]="project.link"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="archive-direct-link"
-                (click)="$event.stopPropagation()"
-                title="Open Source / Demo">
-                <i class="fas fa-arrow-up-right-from-square"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card Body -->
-          <div class="archive-card-body">
-            <h4 class="archive-card-title">
-              {{ project.title }}
-              <i class="fas fa-arrow-right-long title-arrow"></i>
-            </h4>
-
-            <p class="archive-card-desc">
-              {{ project.description }}
-            </p>
-
-            <!-- Accolade / Achievement Tag -->
-            <div *ngIf="project.achievement" class="archive-achievement-badge">
-              <i class="fas fa-trophy"></i>
-              <span>{{ project.achievement }}</span>
-            </div>
-
-            <!-- Skills Stack -->
-            <div class="archive-card-tech">
-              <span *ngFor="let skill of project.skills" class="archive-tech-tag">{{ skill }}</span>
-            </div>
-          </div>
-
-          <!-- Card Footer Status -->
-          <div class="archive-card-footer">
-            <div class="archive-repo-origin">
-              <ng-container *ngIf="project.link">
-                <i class="fab fa-github" *ngIf="project.link.includes('github')"></i>
-                <i class="fas fa-globe" *ngIf="!project.link.includes('github')"></i>
-                <span>{{ project.link.includes('github.com') ? 'github.com / repo' : 'Live Product Page' }}</span>
-              </ng-container>
-              <ng-container *ngIf="!project.link && project.hasCertificate">
-                <i class="fas fa-shield-halved"></i>
-                <span>Verified Project Credential</span>
-              </ng-container>
-            </div>
-            <span class="archive-open-cue">
-              {{ project.link ? 'View System' : (project.hasCertificate ? 'Inspect Certificate' : 'Details') }}
-              <i class="fas fa-chevron-right"></i>
-            </span>
-          </div>
-        </article>
-      </div>
-    </div>
+        <a *ngIf="project.link" [href]="project.link" target="_blank" rel="noopener noreferrer">
+          {{ project.link.includes('github.com/') ? 'View GitHub repo' : 'Visit project' }} ↗
+        </a>
+        <button type="button" *ngIf="project.hasCertificate" (click)="viewCertificate($event, project)">View certificate ↗</button>
+      </article>
+    </details>
   </div>
 </section>
 
-<!-- ============================================================
-     EXPERIENCE TIMELINE (Executive Track Record & Verified Credentials)
-     ============================================================ -->
-<section id="experiences" class="experiences-section section-reveal">
-  <div class="experiences-container">
-    <div class="experiences-header">
-      <div class="experiences-eyebrow">
-        <span class="eyebrow-bullet"></span>
-        <span>CAREER HISTORY &amp; DELIVERED IMPACT</span>
+<section id="experiences" class="resume-band section-reveal" aria-labelledby="career-heading">
+  <div class="resume-wrap career-layout">
+    <div #careerIndex class="career-index">
+      <h2 id="career-heading">Career timeline</h2>
+      <p>From building Angular interfaces to leading ServiceNow AI projects.</p>
+      <div class="employer-nav" role="navigation" aria-label="Jump to employer">
+        <a *ngFor="let group of employers; index as i" [href]="'#' + group.id"
+          [attr.aria-current]="i === activeEmployer ? 'location' : null">
+          {{ group.name }} <span>{{ group.roles.length }} {{ group.roles.length === 1 ? 'role' : 'roles' }}</span>
+        </a>
       </div>
-      <h2 class="experiences-title">Where I've delivered impact.</h2>
-      <p class="experiences-subtitle">
-        3+ years of professional engineering across enterprise operations, full-stack product systems, and reactive UI architectures.
-      </p>
-      <a href="https://in.linkedin.com/in/sayan-pramanik001" target="_blank" rel="noopener noreferrer" class="case-secondary-link">
-        <i class="fab fa-linkedin"></i> View experience on LinkedIn
+      <a class="evidence-link" href="https://in.linkedin.com/in/sayan-pramanik001" target="_blank" rel="noopener noreferrer">
+        LinkedIn profile <span aria-hidden="true">↗</span>
       </a>
     </div>
 
-    <div class="timeline-tree">
-      <!-- Timeline items -->
-      <div
-        *ngFor="let experience of experiences; let i = index"
-        class="timeline-block"
-        [style.animationDelay]="(i * 0.15) + 's'">
-
-        <div class="timeline-spine">
-          <div class="timeline-spine-node" [class.current]="experience.current">
-            <i class="fas fa-briefcase" *ngIf="!experience.current"></i>
-            <span class="live-dot-pulse" *ngIf="experience.current"></span>
-          </div>
-          <div class="timeline-spine-line" *ngIf="i !== experiences.length - 1"></div>
+    <div class="employer-list">
+      <article #employer *ngFor="let group of employers" class="employer" [id]="group.id">
+        <h3>{{ group.name }}</h3>
+        <div *ngFor="let role of group.roles" class="role-row" [class.present]="role.current">
+          <div class="role-dates">{{ role.duration }} <span *ngIf="role.current">Current role</span></div>
+          <h4>{{ role.title }}</h4>
+          <p>{{ role.description }}</p>
+          <div class="role-tools">{{ role.skills.join(' / ') }}</div>
+          <button *ngIf="role.hasCertificate" type="button" class="verified-credential-btn evidence-link"
+            (click)="viewCertificate($event, role)">
+            {{ role.certificateIssuer ? 'View ServiceNow certificate' : 'View internship letter' }}
+            <span aria-hidden="true">↗</span>
+          </button>
         </div>
-
-        <div class="timeline-card experience-card" data-spotlight>
-          <div class="timeline-card-header">
-            <div class="company-brand-group">
-              <div class="company-monogram">
-                {{ experience.company.charAt(0) }}
-              </div>
-              <div class="company-info-text">
-                <div class="company-title-row">
-                  <h3 class="company-name">{{ experience.company }}</h3>
-                  <span class="current-badge" *ngIf="experience.current">ACTIVE ROLE</span>
-                </div>
-                <h4 class="experience-role-title">{{ experience.title }}</h4>
-              </div>
-            </div>
-
-            <div class="experience-action-cluster">
-              <button type="button" class="verified-credential-btn"
-                *ngIf="experience.hasCertificate"
-                (click)="viewCertificate($event, experience)"
-                title="View Experience Letter / Credential Document">
-                <i class="fas fa-file-circle-check"></i>
-                <span>Verified Credential</span>
-              </button>
-              <span class="experience-tenure">
-                <i class="far fa-calendar-alt"></i>
-                {{ experience.duration }}
-              </span>
-            </div>
-          </div>
-
-          <p class="experience-description">{{ experience.description }}</p>
-
-          <div class="experience-footer-row">
-            <span class="stack-label">Key Stack:</span>
-            <ul class="experience-skills-list">
-              <li *ngFor="let skill of experience.skills" class="exp-skill-chip">{{ skill }}</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+      </article>
     </div>
   </div>
 </section>
-
-<!-- Popup: no link available -->
-<div class="popup" *ngIf="showPopup" (click)="closePopup()">
-  <div class="popup-content" (click)="$event.stopPropagation()">
-    <div class="popup-icon-wrap">
-      <i class="fas fa-link"></i>
-    </div>
-    <p>This project is proprietary or does not have a public link available.</p>
-    <button (click)="closePopup()">Close</button>
-  </div>
-</div>
 
 <!-- Certificate / Experience Letter Popup (Lightbox) -->
 <div
@@ -700,14 +197,16 @@
       [class.dragging]="isDragging"
       tabindex="0"
       aria-label="Credential image. When zoomed in, drag or use the arrow keys to pan."
+      (dragstart)="$event.preventDefault()"
+      (selectstart)="$event.preventDefault()"
       (pointerdown)="startPan($event)"
       (pointermove)="movePan($event)"
       (pointerup)="endPan($event)"
       (pointercancel)="endPan($event)"
       (lostpointercapture)="endPan($event)">
       <div class="certificate-image-stage" [style.width.%]="zoomLevel * 100" [style.height.%]="zoomLevel * 100">
-        <img [src]="certificateUrl" [alt]="certificateType + ' for ' + certificateTitle"
-          class="certificate-image" draggable="false" />
+        <div role="img" [attr.aria-label]="certificateType + ' for ' + certificateTitle"
+          class="certificate-image" [style.background-image]="'url(' + certificateUrl + ')'"></div>
       </div>
     </div>
   </div>

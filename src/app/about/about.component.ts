@@ -1,20 +1,37 @@
-import { Component, OnInit, OnDestroy, Inject, PLATFORM_ID, AfterViewInit } from '@angular/core';
+import { Component, OnInit, Inject, PLATFORM_ID, Output, EventEmitter } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { DatapullerService } from '../service/datapuller.service';
 import { HttpClient } from '@angular/common/http';
+
+interface Credential {
+  certificateIssuer: string;
+  certificateType: string;
+  certificateLink: string;
+  issued: string;
+}
+
+interface Tool {
+  name: string;
+  area: string;
+  project: string;
+  details: string;
+  approach: string;
+}
+
 @Component({
   selector: 'app-about',
   standalone: false,
   templateUrl: './about.component.html',
   styleUrl: './about.component.scss',
 })
-export class AboutComponent implements OnInit, AfterViewInit, OnDestroy {
-  skills: any[] = [];
+export class AboutComponent implements OnInit {
+  @Output() showCredential = new EventEmitter<Credential>();
+  credential?: Credential;
+  skills: Tool[] = [];
+  visibleTools: Tool[] = [];
   educations: any[] = [];
   achievements: any[] = [];
-  selectedSkill: any = null;
-  skillsVisible = false;
-  private observer: IntersectionObserver | null = null;
+  selectedSkill?: Tool;
   private isBrowser: boolean;
 
   leetcodeUsername = 'sayanpramanik2012'; // Replace with your LeetCode username
@@ -39,15 +56,8 @@ export class AboutComponent implements OnInit, AfterViewInit, OnDestroy {
     { month: 'Jul', weekIndex: 48 },
   ];
 
-  activeSkillCategory: string = 'all';
-
-  categories = [
-    { id: 'all', label: 'All Capabilities', icon: 'fas fa-border-all' },
-    { id: 'frontend', label: 'Frontend Architecture', icon: 'fab fa-angular' },
-    { id: 'servicenow', label: 'Enterprise ServiceNow', icon: 'fas fa-bolt' },
-    { id: 'backend', label: 'Backend & APIs', icon: 'fas fa-server' },
-    { id: 'devops', label: 'DevOps & Systems', icon: 'fab fa-docker' },
-  ];
+  readonly categories = ['ServiceNow', 'Frontend', 'Backend & data', 'Automation', 'DevOps', 'All tools'];
+  activeCategory = this.categories[0];
 
   constructor(
     private Datapullerservice: DatapullerService,
@@ -58,120 +68,20 @@ export class AboutComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    const rawSkills = this.Datapullerservice.getSkills();
-    this.skills = rawSkills.map(skill => {
-      let category = 'devops';
-      let proficiency = 'Advanced';
-
-      const name = (skill.name || '').toLowerCase();
-      if (name.includes('angular') || name.includes('typescript') || name.includes('html') || name.includes('css') || name.includes('rxjs') || name.includes('ui/ux') || name.includes('responsive')) {
-        category = 'frontend';
-        proficiency = (name.includes('angular') || name.includes('typescript')) ? 'Production Core' : 'Advanced';
-      } else if (name.includes('servicenow') || name.includes('virtual agent') || name.includes('flow designer')) {
-        category = 'servicenow';
-        proficiency = 'Enterprise Deployed';
-      } else if (name.includes('python') || name.includes('node') || name.includes('rest') || name.includes('mongo') || name.includes('sql') || name.includes('websocket') || name.includes('c#')) {
-        category = 'backend';
-        proficiency = (name.includes('python') || name.includes('rest')) ? 'Production Core' : 'Proficient';
-      } else {
-        category = 'devops';
-        proficiency = (name.includes('docker') || name.includes('git')) ? 'Daily Driver' : 'Operational';
-      }
-
-      return {
-        ...skill,
-        category,
-        proficiency,
-      };
-    });
-
-    const rawEducations = this.Datapullerservice.getEducations();
-    this.educations = rawEducations.map((edu, idx) => {
-      let coursework: string[] = [];
-      let icon = 'fas fa-graduation-cap';
-      if (idx === 0) {
-        coursework = ['Data Structures & Algorithms', 'Operating Systems', 'Database Management', 'Object-Oriented Architecture', 'Distributed Systems', 'Computer Networks'];
-        icon = 'fas fa-graduation-cap';
-      } else if (idx === 1) {
-        coursework = ['Physics', 'Chemistry', 'Mathematics', 'Computer Science & C++'];
-        icon = 'fas fa-school';
-      } else {
-        coursework = ['Foundational Mathematics', 'Sciences', 'Computer Applications'];
-        icon = 'fas fa-book-open';
-      }
-      return { ...edu, coursework, icon };
-    });
-
+    this.skills = this.Datapullerservice.getSkills();
+    this.selectCategory(this.activeCategory);
+    this.educations = this.Datapullerservice.getEducations();
+    this.credential = this.Datapullerservice.getExperiences().find(role =>
+      role.certificateIssuer === 'ServiceNow' && role.certificateLink
+    );
     this.achievements = this.Datapullerservice.getAchievements();
-    this.loadLeetCodeData();
+    if (this.isBrowser) void this.loadLeetCodeData();
   }
 
-  setSkillCategory(category: string): void {
-    this.activeSkillCategory = category;
-  }
-
-  get filteredSkills(): any[] {
-    if (this.activeSkillCategory === 'all') {
-      return this.skills;
-    }
-    return this.skills.filter(s => s.category === this.activeSkillCategory);
-  }
-
-  ngAfterViewInit(): void {
-    if (this.isBrowser) {
-      this.setupSkillsObserver();
-      this.setupRevealObserver();
-    }
-  }
-
-  ngOnDestroy(): void {
-    if (this.observer) {
-      this.observer.disconnect();
-    }
-  }
-
-  private setupSkillsObserver(): void {
-    const skillsSection = document.getElementById('skills');
-    if (!skillsSection) return;
-
-    this.observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            this.skillsVisible = true;
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-    this.observer.observe(skillsSection);
-  }
-
-  private setupRevealObserver(): void {
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    document.querySelectorAll('.section-reveal').forEach((el) => {
-      revealObserver.observe(el);
-    });
-  }
-  toggleAccordion(achievement: any) {
-    achievement.isOpen = !achievement.isOpen;
-  }
-  openSkillPopup(skill: any) {
-    this.selectedSkill = skill;
-  }
-
-  closeSkillPopup() {
-    this.selectedSkill = null;
+  selectCategory(category: string): void {
+    this.activeCategory = category;
+    this.visibleTools = this.skills.filter(tool => category === 'All tools' || tool.area === category);
+    this.selectedSkill = this.visibleTools[0];
   }
 
   async loadLeetCodeData() {
@@ -192,18 +102,17 @@ export class AboutComponent implements OnInit, AfterViewInit, OnDestroy {
       const calendarData = await this.fetchLeetCodeCalendar();
 
       this.leetcodeData = {
-        totalSolved: solvedData.solvedProblem || 0,
+        totalSolved: solvedData.solvedProblem,
         easySolved: solvedData.easySolved || 0,
         mediumSolved: solvedData.mediumSolved || 0,
         hardSolved: solvedData.hardSolved || 0,
         totalEasy: solvedData.totalEasy || 0,
         totalMedium: solvedData.totalMedium || 0,
         totalHard: solvedData.totalHard || 0,
-        ranking: profileData.ranking || 'N/A',
-        acceptanceRate:
-          Math.round(
-            (solvedData.acSubmissionNum / solvedData.totalSubmissionNum) * 100
-          ) || 0,
+        ranking: profileData.ranking,
+        acceptanceRate: Number.isFinite(solvedData.acSubmissionNum) && solvedData.totalSubmissionNum > 0
+          ? Math.round(100 * solvedData.acSubmissionNum / solvedData.totalSubmissionNum)
+          : null,
         recentSubmissions: submissionsData.submission || [],
       };
 
